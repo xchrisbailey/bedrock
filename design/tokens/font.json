@@ -1,0 +1,64 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "$description": "Font roles. These values are the system fallback, used until a project picks a set from fontSet.",
+    "sans": {
+      "$value": ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "system-ui", "sans-serif"],
+      "$description": "UI and reading text."
+    },
+    "mono": {
+      "$value": ["ui-monospace", "SF Mono", "Menlo", "monospace"],
+      "$description": "Code and tabular numbers."
+    },
+    "serif": {
+      "$value": ["ui-serif", "New York", "Georgia", "serif"],
+      "$description": "Editorial accents. Optional."
+    }
+  },
+  "fontSet": {
+    "$type": "fontFamily",
+    "$description": "Font sets a project can pick at creation. Each entry overrides a role in `font`. `native` is the family name to register on iOS, macOS and Expo.",
+    "geist": {
+      "$description": "Geist by Vercel (SIL OFL 1.1). Web: @fontsource-variable/geist and @fontsource-variable/geist-mono.",
+      "sans": {
+        "$value": ["Geist Variable", "Geist", "{font.sans}"],
+        "$extensions": { "bedrock": { "native": "Geist" } }
+      },
+      "mono": {
+        "$value": ["Geist Mono Variable", "Geist Mono", "{font.mono}"],
+        "$extensions": { "bedrock": { "native": "Geist Mono" } }
+      },
+      "serif": { "$value": ["Geist Serif", "{font.serif}"], "$extensions": { "bedrock": { "native": "Geist Serif" } } },
+      "pixel": {
+        "$value": ["Geist Pixel", "{font.mono}"],
+        "$description": "Display only: logos, hero numbers, splash screens.",
+        "$extensions": { "bedrock": { "native": "Geist Pixel" } }
+      }
+    },
+    "katagami": {
+      "$description": "Katagami by Kevin Liu (SIL OFL 1.1). Self-host the release files, or link katagami.css for online sites.",
+      "sans": {
+        "$value": ["Katagami Sans", "{font.sans}"],
+        "$extensions": { "bedrock": { "native": "Katagami Sans" } }
+      },
+      "mono": {
+        "$value": ["Katagami Mono", "{font.mono}"],
+        "$extensions": { "bedrock": { "native": "Katagami Mono" } }
+      },
+      "serif": {
+        "$value": ["Katagami Serif", "{font.serif}"],
+        "$extensions": { "bedrock": { "native": "Katagami Serif" } }
+      },
+      "text": {
+        "$value": ["Katagami Text", "{font.sans}"],
+        "$description": "Long-form reading views only.",
+        "$extensions": { "bedrock": { "native": "Katagami Text" } }
+      },
+      "round": {
+        "$value": ["Katagami Round", "{font.sans}"],
+        "$description": "Softer interfaces, only when asked for.",
+        "$extensions": { "bedrock": { "native": "Katagami Round" } }
+      }
+    }
+  }
+}

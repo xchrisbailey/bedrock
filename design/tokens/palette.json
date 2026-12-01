@@ -1,0 +1,677 @@
+{
+  "palette": {
+    "$type": "color",
+    "paper": {
+      "50": {
+        "$value": "#f2f1ec",
+        "$description": "Paper 50 — base swatch (canvas in the source palette). oklch(0.96 0.007 97)."
+      },
+      "100": {
+        "$value": "#ecebe6",
+        "$description": "Paper 100. oklch(0.94 0.007 97)."
+      },
+      "200": {
+        "$value": "#d8d7d2",
+        "$description": "Paper 200. oklch(0.88 0.007 97)."
+      },
+      "300": {
+        "$value": "#bebdb9",
+        "$description": "Paper 300. oklch(0.80 0.006 95)."
+      },
+      "400": {
+        "$value": "#a2a19d",
+        "$description": "Paper 400. oklch(0.71 0.006 95)."
+      },
+      "500": {
+        "$value": "#878681",
+        "$description": "Paper 500. oklch(0.62 0.007 97)."
+      },
+      "600": {
+        "$value": "#6d6c67",
+        "$description": "Paper 600. oklch(0.53 0.008 97)."
+      },
+      "700": {
+        "$value": "#53524e",
+        "$description": "Paper 700. oklch(0.44 0.007 95)."
+      },
+      "800": {
+        "$value": "#3b3a36",
+        "$description": "Paper 800. oklch(0.35 0.007 95)."
+      },
+      "900": {
+        "$value": "#252420",
+        "$description": "Paper 900. oklch(0.26 0.007 95)."
+      }
+    },
+    "stone": {
+      "50": {
+        "$value": "#faf6ed",
+        "$description": "Stone 50. oklch(0.97 0.013 87)."
+      },
+      "100": {
+        "$value": "#efebe2",
+        "$description": "Stone 100. oklch(0.94 0.013 87)."
+      },
+      "200": {
+        "$value": "#dad6cd",
+        "$description": "Stone 200 — base swatch (surface in the source palette). oklch(0.88 0.013 87)."
+      },
+      "300": {
+        "$value": "#c1bdb4",
+        "$description": "Stone 300. oklch(0.80 0.013 87)."
+      },
+      "400": {
+        "$value": "#a5a198",
+        "$description": "Stone 400. oklch(0.71 0.014 87)."
+      },
+      "500": {
+        "$value": "#89867d",
+        "$description": "Stone 500. oklch(0.62 0.014 92)."
+      },
+      "600": {
+        "$value": "#6f6b62",
+        "$description": "Stone 600. oklch(0.53 0.015 87)."
+      },
+      "700": {
+        "$value": "#56514b",
+        "$description": "Stone 700. oklch(0.44 0.012 73)."
+      },
+      "800": {
+        "$value": "#3d3a33",
+        "$description": "Stone 800. oklch(0.35 0.013 88)."
+      },
+      "900": {
+        "$value": "#27241d",
+        "$description": "Stone 900. oklch(0.26 0.013 88)."
+      }
+    },
+    "slate": {
+      "50": {
+        "$value": "#f3f8fe",
+        "$description": "Slate 50. oklch(0.98 0.010 253)."
+      },
+      "100": {
+        "$value": "#e7ebf4",
+        "$description": "Slate 100. oklch(0.94 0.013 267)."
+      },
+      "200": {
+        "$value": "#d3d7e0",
+        "$description": "Slate 200. oklch(0.88 0.013 267)."
+      },
+      "300": {
+        "$value": "#b9bdc6",
+        "$description": "Slate 300. oklch(0.80 0.013 267)."
+      },
+      "400": {
+        "$value": "#9da2a8",
+        "$description": "Slate 400. oklch(0.71 0.010 253)."
+      },
+      "500": {
+        "$value": "#82868f",
+        "$description": "Slate 500. oklch(0.62 0.014 267)."
+      },
+      "600": {
+        "$value": "#6b7076",
+        "$description": "Slate 600 — base swatch (muted in the source palette). oklch(0.54 0.011 253)."
+      },
+      "700": {
+        "$value": "#4f5259",
+        "$description": "Slate 700. oklch(0.44 0.012 267)."
+      },
+      "800": {
+        "$value": "#373a41",
+        "$description": "Slate 800. oklch(0.35 0.013 267)."
+      },
+      "900": {
+        "$value": "#21242b",
+        "$description": "Slate 900. oklch(0.26 0.014 267)."
+      }
+    },
+    "graphite": {
+      "50": {
+        "$value": "#f8f7f3",
+        "$description": "Graphite 50. oklch(0.98 0.005 95)."
+      },
+      "100": {
+        "$value": "#ecebe7",
+        "$description": "Graphite 100. oklch(0.94 0.005 95)."
+      },
+      "200": {
+        "$value": "#d8d7d3",
+        "$description": "Graphite 200. oklch(0.88 0.006 95)."
+      },
+      "300": {
+        "$value": "#bebdbb",
+        "$description": "Graphite 300. oklch(0.80 0.003 85)."
+      },
+      "400": {
+        "$value": "#a2a19f",
+        "$description": "Graphite 400. oklch(0.71 0.003 85)."
+      },
+      "500": {
+        "$value": "#878682",
+        "$description": "Graphite 500. oklch(0.62 0.006 95)."
+      },
+      "600": {
+        "$value": "#6d6c68",
+        "$description": "Graphite 600. oklch(0.53 0.006 95)."
+      },
+      "700": {
+        "$value": "#535250",
+        "$description": "Graphite 700. oklch(0.44 0.003 85)."
+      },
+      "800": {
+        "$value": "#3b3a38",
+        "$description": "Graphite 800. oklch(0.35 0.004 85)."
+      },
+      "900": {
+        "$value": "#1f1e1c",
+        "$description": "Graphite 900 — base swatch (ink in the source palette). oklch(0.24 0.004 85)."
+      }
+    },
+    "indigo": {
+      "50": {
+        "$value": "#f4f7ff",
+        "$description": "Indigo 50. oklch(0.98 0.011 270)."
+      },
+      "100": {
+        "$value": "#e4ebfe",
+        "$description": "Indigo 100. oklch(0.94 0.027 270)."
+      },
+      "200": {
+        "$value": "#c9d7fe",
+        "$description": "Indigo 200. oklch(0.88 0.056 270)."
+      },
+      "300": {
+        "$value": "#a4bbff",
+        "$description": "Indigo 300. oklch(0.80 0.100 270)."
+      },
+      "400": {
+        "$value": "#7e9afe",
+        "$description": "Indigo 400. oklch(0.71 0.150 270)."
+      },
+      "500": {
+        "$value": "#5b78fa",
+        "$description": "Indigo 500. oklch(0.62 0.196 270)."
+      },
+      "600": {
+        "$value": "#3b4fd2",
+        "$description": "Indigo 600 — base swatch (primary in the source palette). oklch(0.50 0.201 270)."
+      },
+      "700": {
+        "$value": "#3245ac",
+        "$description": "Indigo 700. oklch(0.44 0.165 270)."
+      },
+      "800": {
+        "$value": "#202f84",
+        "$description": "Indigo 800. oklch(0.35 0.143 270)."
+      },
+      "900": {
+        "$value": "#10175f",
+        "$description": "Indigo 900. oklch(0.26 0.125 270)."
+      }
+    },
+    "sky": {
+      "50": {
+        "$value": "#f0f7fd",
+        "$description": "Sky 50. oklch(0.97 0.011 244)."
+      },
+      "100": {
+        "$value": "#dbeefd",
+        "$description": "Sky 100. oklch(0.94 0.029 242)."
+      },
+      "200": {
+        "$value": "#b5ddff",
+        "$description": "Sky 200. oklch(0.88 0.063 244)."
+      },
+      "300": {
+        "$value": "#8ec4f2",
+        "$description": "Sky 300. oklch(0.80 0.086 245)."
+      },
+      "400": {
+        "$value": "#6ba7d9",
+        "$description": "Sky 400. oklch(0.71 0.097 245)."
+      },
+      "500": {
+        "$value": "#4c93c9",
+        "$description": "Sky 500 — base swatch (info in the source palette). oklch(0.64 0.108 244)."
+      },
+      "600": {
+        "$value": "#3171a1",
+        "$description": "Sky 600. oklch(0.53 0.100 244)."
+      },
+      "700": {
+        "$value": "#1e5880",
+        "$description": "Sky 700. oklch(0.44 0.088 243)."
+      },
+      "800": {
+        "$value": "#093e60",
+        "$description": "Sky 800. oklch(0.35 0.079 243)."
+      },
+      "900": {
+        "$value": "#012640",
+        "$description": "Sky 900. oklch(0.26 0.063 245)."
+      }
+    },
+    "coral": {
+      "50": {
+        "$value": "#fff4f2",
+        "$description": "Coral 50. oklch(0.98 0.012 30)."
+      },
+      "100": {
+        "$value": "#ffe4dd",
+        "$description": "Coral 100. oklch(0.94 0.031 35)."
+      },
+      "200": {
+        "$value": "#fdc9bc",
+        "$description": "Coral 200. oklch(0.88 0.062 34)."
+      },
+      "300": {
+        "$value": "#fea28b",
+        "$description": "Coral 300. oklch(0.80 0.115 35)."
+      },
+      "400": {
+        "$value": "#ec7e65",
+        "$description": "Coral 400. oklch(0.71 0.141 34)."
+      },
+      "500": {
+        "$value": "#e2664c",
+        "$description": "Coral 500 — base swatch (accent in the source palette). oklch(0.66 0.160 33)."
+      },
+      "600": {
+        "$value": "#b1432c",
+        "$description": "Coral 600. oklch(0.53 0.148 34)."
+      },
+      "700": {
+        "$value": "#8d2e1a",
+        "$description": "Coral 700. oklch(0.44 0.133 34)."
+      },
+      "800": {
+        "$value": "#691a09",
+        "$description": "Coral 800. oklch(0.35 0.115 34)."
+      },
+      "900": {
+        "$value": "#460a00",
+        "$description": "Coral 900. oklch(0.26 0.092 34)."
+      }
+    },
+    "amber": {
+      "50": {
+        "$value": "#fff5e9",
+        "$description": "Amber 50. oklch(0.97 0.019 73)."
+      },
+      "100": {
+        "$value": "#ffe7c8",
+        "$description": "Amber 100. oklch(0.94 0.048 74)."
+      },
+      "200": {
+        "$value": "#fcd091",
+        "$description": "Amber 200. oklch(0.88 0.094 76)."
+      },
+      "300": {
+        "$value": "#e4b46c",
+        "$description": "Amber 300. oklch(0.80 0.106 76)."
+      },
+      "400": {
+        "$value": "#e0a23b",
+        "$description": "Amber 400 — base swatch (warning in the source palette). oklch(0.75 0.136 76)."
+      },
+      "500": {
+        "$value": "#b17900",
+        "$description": "Amber 500. oklch(0.62 0.130 76)."
+      },
+      "600": {
+        "$value": "#8f6103",
+        "$description": "Amber 600. oklch(0.53 0.110 76)."
+      },
+      "700": {
+        "$value": "#6f4a03",
+        "$description": "Amber 700. oklch(0.44 0.091 76)."
+      },
+      "800": {
+        "$value": "#4f3400",
+        "$description": "Amber 800. oklch(0.35 0.073 77)."
+      },
+      "900": {
+        "$value": "#332000",
+        "$description": "Amber 900. oklch(0.26 0.055 77)."
+      }
+    },
+    "sage": {
+      "50": {
+        "$value": "#ebfce9",
+        "$description": "Sage 50. oklch(0.97 0.031 142)."
+      },
+      "100": {
+        "$value": "#def1db",
+        "$description": "Sage 100. oklch(0.94 0.035 141)."
+      },
+      "200": {
+        "$value": "#cbdfc6",
+        "$description": "Sage 200. oklch(0.88 0.040 139)."
+      },
+      "300": {
+        "$value": "#aec5ab",
+        "$description": "Sage 300. oklch(0.80 0.044 142)."
+      },
+      "400": {
+        "$value": "#90aa8d",
+        "$description": "Sage 400. oklch(0.71 0.051 142)."
+      },
+      "500": {
+        "$value": "#6f8a6b",
+        "$description": "Sage 500 — base swatch (success in the source palette). oklch(0.60 0.055 141)."
+      },
+      "600": {
+        "$value": "#5b7457",
+        "$description": "Sage 600. oklch(0.53 0.053 141)."
+      },
+      "700": {
+        "$value": "#435942",
+        "$description": "Sage 700. oklch(0.44 0.046 144)."
+      },
+      "800": {
+        "$value": "#2e3f2c",
+        "$description": "Sage 800. oklch(0.35 0.039 142)."
+      },
+      "900": {
+        "$value": "#1a2817",
+        "$description": "Sage 900. oklch(0.26 0.036 140)."
+      }
+    },
+    "crimson": {
+      "50": {
+        "$value": "#fef4f3",
+        "$description": "Crimson 50. oklch(0.97 0.011 24)."
+      },
+      "100": {
+        "$value": "#ffe4e1",
+        "$description": "Crimson 100. oklch(0.94 0.030 25)."
+      },
+      "200": {
+        "$value": "#ffc8c3",
+        "$description": "Crimson 200. oklch(0.88 0.063 24)."
+      },
+      "300": {
+        "$value": "#ffa199",
+        "$description": "Crimson 300. oklch(0.80 0.113 25)."
+      },
+      "400": {
+        "$value": "#f17870",
+        "$description": "Crimson 400. oklch(0.71 0.150 25)."
+      },
+      "500": {
+        "$value": "#d95350",
+        "$description": "Crimson 500. oklch(0.62 0.169 25)."
+      },
+      "600": {
+        "$value": "#c13b3a",
+        "$description": "Crimson 600 — base swatch (danger in the source palette). oklch(0.55 0.171 25)."
+      },
+      "700": {
+        "$value": "#912727",
+        "$description": "Crimson 700. oklch(0.44 0.142 25)."
+      },
+      "800": {
+        "$value": "#6d1217",
+        "$description": "Crimson 800. oklch(0.35 0.124 24)."
+      },
+      "900": {
+        "$value": "#4a0108",
+        "$description": "Crimson 900. oklch(0.26 0.103 24)."
+      }
+    },
+    "rose": {
+      "50": {
+        "$value": "#fcf2f4",
+        "$description": "Rose 50. oklch(0.97 0.011 3)."
+      },
+      "100": {
+        "$value": "#fbe5e9",
+        "$description": "Rose 100. oklch(0.94 0.025 5)."
+      },
+      "200": {
+        "$value": "#f7cad3",
+        "$description": "Rose 200. oklch(0.88 0.052 5)."
+      },
+      "300": {
+        "$value": "#f0a6b6",
+        "$description": "Rose 300. oklch(0.80 0.089 5)."
+      },
+      "400": {
+        "$value": "#e17f97",
+        "$description": "Rose 400. oklch(0.71 0.123 5)."
+      },
+      "500": {
+        "$value": "#cc5b7a",
+        "$description": "Rose 500 — base swatch (extended hue). oklch(0.62 0.146 5). Pink-red between crimson and plum."
+      },
+      "600": {
+        "$value": "#af3d60",
+        "$description": "Rose 600. oklch(0.53 0.151 5)."
+      },
+      "700": {
+        "$value": "#892c49",
+        "$description": "Rose 700. oklch(0.44 0.128 5)."
+      },
+      "800": {
+        "$value": "#661a33",
+        "$description": "Rose 800. oklch(0.35 0.110 5)."
+      },
+      "900": {
+        "$value": "#44091e",
+        "$description": "Rose 900. oklch(0.26 0.089 5)."
+      }
+    },
+    "plum": {
+      "50": {
+        "$value": "#f9f3f7",
+        "$description": "Plum 50. oklch(0.97 0.008 337)."
+      },
+      "100": {
+        "$value": "#f5e6f1",
+        "$description": "Plum 100. oklch(0.94 0.022 335)."
+      },
+      "200": {
+        "$value": "#ebcde4",
+        "$description": "Plum 200. oklch(0.88 0.045 334)."
+      },
+      "300": {
+        "$value": "#deabd2",
+        "$description": "Plum 300. oklch(0.80 0.078 335)."
+      },
+      "400": {
+        "$value": "#cb88bc",
+        "$description": "Plum 400. oklch(0.71 0.106 335)."
+      },
+      "500": {
+        "$value": "#b467a4",
+        "$description": "Plum 500. oklch(0.62 0.126 335)."
+      },
+      "600": {
+        "$value": "#984b89",
+        "$description": "Plum 600 — base swatch (extended hue). oklch(0.53 0.130 335). Muted magenta."
+      },
+      "700": {
+        "$value": "#77376b",
+        "$description": "Plum 700. oklch(0.44 0.113 335)."
+      },
+      "800": {
+        "$value": "#57244e",
+        "$description": "Plum 800. oklch(0.35 0.095 335)."
+      },
+      "900": {
+        "$value": "#3a1233",
+        "$description": "Plum 900. oklch(0.26 0.079 335)."
+      }
+    },
+    "violet": {
+      "50": {
+        "$value": "#f6f3fc",
+        "$description": "Violet 50. oklch(0.97 0.012 301)."
+      },
+      "100": {
+        "$value": "#eee7fc",
+        "$description": "Violet 100. oklch(0.94 0.029 301)."
+      },
+      "200": {
+        "$value": "#ddcffa",
+        "$description": "Violet 200. oklch(0.88 0.060 300)."
+      },
+      "300": {
+        "$value": "#c8aff6",
+        "$description": "Violet 300. oklch(0.80 0.102 300)."
+      },
+      "400": {
+        "$value": "#af8ceb",
+        "$description": "Violet 400. oklch(0.71 0.139 300)."
+      },
+      "500": {
+        "$value": "#976ad9",
+        "$description": "Violet 500. oklch(0.62 0.165 300)."
+      },
+      "600": {
+        "$value": "#7d4dbe",
+        "$description": "Violet 600 — base swatch (extended hue). oklch(0.53 0.171 300). Purple between indigo and plum."
+      },
+      "700": {
+        "$value": "#603996",
+        "$description": "Violet 700. oklch(0.44 0.147 300)."
+      },
+      "800": {
+        "$value": "#462570",
+        "$description": "Violet 800. oklch(0.35 0.124 300)."
+      },
+      "900": {
+        "$value": "#2d124d",
+        "$description": "Violet 900. oklch(0.26 0.103 300)."
+      }
+    },
+    "teal": {
+      "50": {
+        "$value": "#f0f7f6",
+        "$description": "Teal 50. oklch(0.97 0.008 187)."
+      },
+      "100": {
+        "$value": "#e0efee",
+        "$description": "Teal 100. oklch(0.94 0.016 192)."
+      },
+      "200": {
+        "$value": "#bfdfde",
+        "$description": "Teal 200. oklch(0.88 0.034 194)."
+      },
+      "300": {
+        "$value": "#93cac9",
+        "$description": "Teal 300. oklch(0.80 0.057 195)."
+      },
+      "400": {
+        "$value": "#62b1b0",
+        "$description": "Teal 400. oklch(0.71 0.078 194)."
+      },
+      "500": {
+        "$value": "#309797",
+        "$description": "Teal 500. oklch(0.62 0.092 195)."
+      },
+      "600": {
+        "$value": "#077b7c",
+        "$description": "Teal 600 — base swatch (extended hue). oklch(0.53 0.089 196). Blue-green between sage and sky."
+      },
+      "700": {
+        "$value": "#055f5f",
+        "$description": "Teal 700. oklch(0.44 0.074 195)."
+      },
+      "800": {
+        "$value": "#014444",
+        "$description": "Teal 800. oklch(0.35 0.059 195)."
+      },
+      "900": {
+        "$value": "#022a2a",
+        "$description": "Teal 900. oklch(0.26 0.043 195)."
+      }
+    },
+    "moss": {
+      "50": {
+        "$value": "#f5f6f1",
+        "$description": "Moss 50. oklch(0.97 0.007 116)."
+      },
+      "100": {
+        "$value": "#eaede2",
+        "$description": "Moss 100. oklch(0.94 0.015 119)."
+      },
+      "200": {
+        "$value": "#d5dbc5",
+        "$description": "Moss 200. oklch(0.88 0.030 119)."
+      },
+      "300": {
+        "$value": "#bac39e",
+        "$description": "Moss 300. oklch(0.80 0.051 119)."
+      },
+      "400": {
+        "$value": "#9da876",
+        "$description": "Moss 400. oklch(0.71 0.070 118)."
+      },
+      "500": {
+        "$value": "#828d52",
+        "$description": "Moss 500. oklch(0.62 0.083 118)."
+      },
+      "600": {
+        "$value": "#677236",
+        "$description": "Moss 600 — base swatch (extended hue). oklch(0.53 0.085 118). Olive green, warmer than sage."
+      },
+      "700": {
+        "$value": "#4f5826",
+        "$description": "Moss 700. oklch(0.44 0.073 118)."
+      },
+      "800": {
+        "$value": "#383f16",
+        "$description": "Moss 800. oklch(0.35 0.062 118)."
+      },
+      "900": {
+        "$value": "#222707",
+        "$description": "Moss 900. oklch(0.26 0.051 118)."
+      }
+    },
+    "clay": {
+      "50": {
+        "$value": "#f9f4f2",
+        "$description": "Clay 50. oklch(0.97 0.006 43)."
+      },
+      "100": {
+        "$value": "#f4e9e3",
+        "$description": "Clay 100. oklch(0.94 0.014 51)."
+      },
+      "200": {
+        "$value": "#e9d2c6",
+        "$description": "Clay 200. oklch(0.88 0.031 49)."
+      },
+      "300": {
+        "$value": "#dab5a1",
+        "$description": "Clay 300. oklch(0.80 0.051 50)."
+      },
+      "400": {
+        "$value": "#c6957b",
+        "$description": "Clay 400. oklch(0.71 0.070 49)."
+      },
+      "500": {
+        "$value": "#af7758",
+        "$description": "Clay 500. oklch(0.62 0.083 50)."
+      },
+      "600": {
+        "$value": "#935c3d",
+        "$description": "Clay 600 — base swatch (extended hue). oklch(0.53 0.085 50). Earthy brown between coral and amber."
+      },
+      "700": {
+        "$value": "#73462c",
+        "$description": "Clay 700. oklch(0.44 0.073 50)."
+      },
+      "800": {
+        "$value": "#54301b",
+        "$description": "Clay 800. oklch(0.35 0.062 50)."
+      },
+      "900": {
+        "$value": "#371c0b",
+        "$description": "Clay 900. oklch(0.26 0.051 51)."
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "space": {
+    "$type": "dimension",
+    "0": {
+      "$value": "0px",
+      "$description": "None."
+    },
+    "1": {
+      "$value": "4px",
+      "$description": "Icon-to-label gap."
+    },
+    "2": {
+      "$value": "8px",
+      "$description": "Tight stacks, chip padding."
+    },
+    "3": {
+      "$value": "12px",
+      "$description": "Control vertical padding."
+    },
+    "4": {
+      "$value": "16px",
+      "$description": "Default padding, card inset."
+    },
+    "5": {
+      "$value": "20px",
+      "$description": "Comfortable control padding."
+    },
+    "6": {
+      "$value": "24px",
+      "$description": "Section gap inside cards."
+    },
+    "8": {
+      "$value": "32px",
+      "$description": "Card-to-card gap."
+    },
+    "10": {
+      "$value": "40px",
+      "$description": "Group separation."
+    },
+    "12": {
+      "$value": "48px",
+      "$description": "Section separation."
+    },
+    "16": {
+      "$value": "64px",
+      "$description": "Page margins on large screens."
+    }
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": {
+        "light": "{palette.paper.50}",
+        "dark": "{palette.graphite.900}"
+      },
+      "$description": "App/page background (canvas)."
+    },
+    "bg-surface": {
+      "$value": {
+        "light": "{palette.graphite.50}",
+        "dark": "{palette.paper.900}"
+      },
+      "$description": "Cards, sheets, popovers."
+    },
+    "bg-subtle": {
+      "$value": {
+        "light": "{palette.stone.100}",
+        "dark": "{palette.paper.800}"
+      },
+      "$description": "Grouped rows, input fills, hover."
+    },
+    "bg-muted": {
+      "$value": {
+        "light": "{palette.stone.200}",
+        "dark": "{palette.stone.800}"
+      },
+      "$description": "Sidebars, wells, selected neutral."
+    },
+    "border": {
+      "$value": {
+        "light": "{palette.paper.200}",
+        "dark": "{palette.paper.800}"
+      },
+      "$description": "Dividers, card outlines."
+    },
+    "border-strong": {
+      "$value": {
+        "light": "{palette.paper.500}",
+        "dark": "{palette.paper.600}"
+      },
+      "$description": "Input and control borders (3:1)."
+    },
+    "text": {
+      "$value": {
+        "light": "{palette.graphite.900}",
+        "dark": "{palette.graphite.50}"
+      },
+      "$description": "Primary text."
+    },
+    "text-muted": {
+      "$value": {
+        "light": "{palette.slate.700}",
+        "dark": "{palette.paper.300}"
+      },
+      "$description": "Secondary text, captions (slate-600 is the source's \"muted\"; 700 is used here to pass AA on paper)."
+    },
+    "text-subtle": {
+      "$value": {
+        "light": "{palette.paper.500}",
+        "dark": "{palette.paper.500}"
+      },
+      "$description": "Placeholders, disabled. Not for essential text."
+    },
+    "primary": {
+      "$value": {
+        "light": "{palette.indigo.600}",
+        "dark": "{palette.indigo.400}"
+      },
+      "$description": "Primary buttons, links, focus, selection."
+    },
+    "primary-hover": {
+      "$value": {
+        "light": "{palette.indigo.700}",
+        "dark": "{palette.indigo.300}"
+      },
+      "$description": "Pressed/hover state of primary."
+    },
+    "on-primary": {
+      "$value": {
+        "light": "#ffffff",
+        "dark": "{palette.indigo.900}"
+      },
+      "$description": "Text/icons on primary fill."
+    },
+    "primary-subtle": {
+      "$value": {
+        "light": "{palette.indigo.100}",
+        "dark": "{palette.indigo.900}"
+      },
+      "$description": "Tinted backgrounds, selected rows."
+    },
+    "primary-text": {
+      "$value": {
+        "light": "{palette.indigo.700}",
+        "dark": "{palette.indigo.300}"
+      },
+      "$description": "Primary-tinted text on subtle fills or bg."
+    },
+    "accent": {
+      "$value": {
+        "light": "{palette.coral.500}",
+        "dark": "{palette.coral.400}"
+      },
+      "$description": "Highlights, badges, illustrations. Not for small text."
+    },
+    "on-accent": {
+      "$value": {
+        "light": "{palette.graphite.900}",
+        "dark": "{palette.graphite.900}"
+      },
+      "$description": "Text on accent fill."
+    },
+    "accent-subtle": {
+      "$value": {
+        "light": "{palette.coral.100}",
+        "dark": "{palette.coral.900}"
+      },
+      "$description": "Tinted accent backgrounds."
+    },
+    "accent-text": {
+      "$value": {
+        "light": "{palette.coral.700}",
+        "dark": "{palette.coral.300}"
+      },
+      "$description": "Accent-tinted text."
+    },
+    "info": {
+      "$value": {
+        "light": "{palette.sky.600}",
+        "dark": "{palette.sky.400}"
+      },
+      "$description": "Info fills/icons."
+    },
+    "info-subtle": {
+      "$value": {
+        "light": "{palette.sky.100}",
+        "dark": "{palette.sky.900}"
+      },
+      "$description": "Info banner background."
+    },
+    "info-text": {
+      "$value": {
+        "light": "{palette.sky.700}",
+        "dark": "{palette.sky.300}"
+      },
+      "$description": "Info text."
+    },
+    "success": {
+      "$value": {
+        "light": "{palette.sage.500}",
+        "dark": "{palette.sage.400}"
+      },
+      "$description": "Success fills/icons."
+    },
+    "success-subtle": {
+      "$value": {
+        "light": "{palette.sage.100}",
+        "dark": "{palette.sage.900}"
+      },
+      "$description": "Success banner background."
+    },
+    "success-text": {
+      "$value": {
+        "light": "{palette.sage.700}",
+        "dark": "{palette.sage.300}"
+      },
+      "$description": "Success text."
+    },
+    "warning": {
+      "$value": {
+        "light": "{palette.amber.400}",
+        "dark": "{palette.amber.400}"
+      },
+      "$description": "Warning fills/icons (use dark text on it)."
+    },
+    "warning-subtle": {
+      "$value": {
+        "light": "{palette.amber.100}",
+        "dark": "{palette.amber.900}"
+      },
+      "$description": "Warning banner background."
+    },
+    "warning-text": {
+      "$value": {
+        "light": "{palette.amber.700}",
+        "dark": "{palette.amber.300}"
+      },
+      "$description": "Warning text."
+    },
+    "danger": {
+      "$value": {
+        "light": "{palette.crimson.600}",
+        "dark": "{palette.crimson.400}"
+      },
+      "$description": "Destructive buttons, error icons."
+    },
+    "on-danger": {
+      "$value": {
+        "light": "#ffffff",
+        "dark": "{palette.crimson.900}"
+      },
+      "$description": "Text on danger fill."
+    },
+    "danger-subtle": {
+      "$value": {
+        "light": "{palette.crimson.100}",
+        "dark": "{palette.crimson.900}"
+      },
+      "$description": "Error banner background."
+    },
+    "danger-text": {
+      "$value": {
+        "light": "{palette.crimson.700}",
+        "dark": "{palette.crimson.300}"
+      },
+      "$description": "Error text."
+    }
+  }
+}

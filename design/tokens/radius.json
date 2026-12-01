@@ -1,0 +1,29 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "xs": {
+      "$value": "4px",
+      "$description": "Badges, tags."
+    },
+    "sm": {
+      "$value": "6px",
+      "$description": "Inputs, small buttons."
+    },
+    "md": {
+      "$value": "10px",
+      "$description": "Buttons, cards."
+    },
+    "lg": {
+      "$value": "14px",
+      "$description": "Sheets, large cards."
+    },
+    "xl": {
+      "$value": "20px",
+      "$description": "Modals, hero panels."
+    },
+    "full": {
+      "$value": "9999px",
+      "$description": "Pills, avatars."
+    }
+  }
+}

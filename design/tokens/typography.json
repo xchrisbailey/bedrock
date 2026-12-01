@@ -1,0 +1,125 @@
+{
+  "type": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "34px",
+        "lineHeight": "40px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.5px"
+      },
+      "$description": "Hero numbers, onboarding.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "largeTitle"
+        }
+      }
+    },
+    "title1": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "28px",
+        "lineHeight": "34px",
+        "fontWeight": 700,
+        "letterSpacing": "-0.4px"
+      },
+      "$description": "Screen titles.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "title"
+        }
+      }
+    },
+    "title2": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "22px",
+        "lineHeight": "28px",
+        "fontWeight": 600,
+        "letterSpacing": "-0.2px"
+      },
+      "$description": "Section headers.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "title2"
+        }
+      }
+    },
+    "title3": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600,
+        "letterSpacing": "0px"
+      },
+      "$description": "Card titles.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "title3"
+        }
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "15px",
+        "lineHeight": "22px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Default reading text.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "body"
+        }
+      }
+    },
+    "callout": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Secondary body, list rows.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "callout"
+        }
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "12px",
+        "lineHeight": "16px",
+        "fontWeight": 500,
+        "letterSpacing": "0.1px"
+      },
+      "$description": "Labels, metadata.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "caption"
+        }
+      }
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontSize": "13px",
+        "lineHeight": "20px",
+        "fontWeight": 400,
+        "letterSpacing": "0px"
+      },
+      "$description": "Inline code and numbers.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "body"
+        }
+      }
+    }
+  }
+}

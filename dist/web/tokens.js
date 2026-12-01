@@ -617,6 +617,13 @@ export const radius = {
 };
 
 export const type = {
+  "hero": {
+    "fontRole": "sans",
+    "fontSize": 48,
+    "lineHeight": 52,
+    "fontWeight": "700",
+    "letterSpacing": -1
+  },
   "display": {
     "fontRole": "sans",
     "fontSize": 34,

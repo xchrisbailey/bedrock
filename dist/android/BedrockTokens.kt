@@ -393,7 +393,9 @@ object BedrockRadius {
 
 /** Type styles. Set fontFamily from the project's font set with `.copy(fontFamily = …)`. */
 object BedrockType {
-    /** Hero numbers, onboarding. */
+    /** One glanceable number: a watch screen's main figure, a hero stat. At most one per screen. */
+    val Hero = TextStyle(fontSize = 48.sp, lineHeight = 52.sp, fontWeight = FontWeight.W700, letterSpacing = (-1).sp)
+    /** Large numbers and onboarding titles. */
     val Display = TextStyle(fontSize = 34.sp, lineHeight = 40.sp, fontWeight = FontWeight.W700, letterSpacing = (-0.5).sp)
     /** Screen titles. */
     val Title1 = TextStyle(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.W700, letterSpacing = (-0.4).sp)

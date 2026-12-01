@@ -617,6 +617,13 @@ export declare const radius: {
 };
 
 export declare const type: {
+  readonly hero: {
+    readonly fontRole: "sans";
+    readonly fontSize: 48;
+    readonly lineHeight: 52;
+    readonly fontWeight: "700";
+    readonly letterSpacing: -1;
+  };
   readonly display: {
     readonly fontRole: "sans";
     readonly fontSize: 34;

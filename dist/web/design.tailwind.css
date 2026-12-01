@@ -231,6 +231,10 @@
   --default-mono-font-family: var(--bedrock-font-mono);
 
   --text-*: initial;
+  --text-hero: var(--bedrock-type-hero-size);
+  --text-hero--line-height: var(--bedrock-type-hero-line-height);
+  --text-hero--letter-spacing: var(--bedrock-type-hero-tracking);
+  --text-hero--font-weight: var(--bedrock-type-hero-weight);
   --text-display: var(--bedrock-type-display-size);
   --text-display--line-height: var(--bedrock-type-display-line-height);
   --text-display--letter-spacing: var(--bedrock-type-display-tracking);

@@ -191,6 +191,10 @@
   --bedrock-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
   --bedrock-font-mono: ui-monospace, "SF Mono", "Menlo", monospace;
   --bedrock-font-serif: ui-serif, "New York", "Georgia", serif;
+  --bedrock-type-hero-size: 3rem;
+  --bedrock-type-hero-line-height: 3.25rem;
+  --bedrock-type-hero-weight: 700;
+  --bedrock-type-hero-tracking: -1px;
   --bedrock-type-display-size: 2.125rem;
   --bedrock-type-display-line-height: 2.5rem;
   --bedrock-type-display-weight: 700;
@@ -365,6 +369,14 @@
 }
 
 /* Type styles for plain CSS. Tailwind projects use text-display, text-body… instead. */
+
+.bedrock-hero {
+  font-family: var(--bedrock-font-sans);
+  font-size: var(--bedrock-type-hero-size);
+  line-height: var(--bedrock-type-hero-line-height);
+  font-weight: var(--bedrock-type-hero-weight);
+  letter-spacing: var(--bedrock-type-hero-tracking);
+}
 
 .bedrock-display {
   font-family: var(--bedrock-font-sans);

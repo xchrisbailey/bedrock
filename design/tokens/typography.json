@@ -1,6 +1,21 @@
 {
   "type": {
     "$type": "typography",
+    "hero": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "48px",
+        "lineHeight": "52px",
+        "fontWeight": 700,
+        "letterSpacing": "-1px"
+      },
+      "$description": "One glanceable number: a watch screen's main figure, a hero stat. At most one per screen.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "largeTitle"
+        }
+      }
+    },
     "display": {
       "$value": {
         "fontFamily": "{font.sans}",
@@ -9,7 +24,7 @@
         "fontWeight": 700,
         "letterSpacing": "-0.5px"
       },
-      "$description": "Hero numbers, onboarding.",
+      "$description": "Large numbers and onboarding titles.",
       "$extensions": {
         "bedrock": {
           "dynamicType": "largeTitle"

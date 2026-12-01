@@ -66,7 +66,7 @@ npm i github:xchrisbailey/bedrock
 
 Pick the font set with `<html data-font="geist">` or `data-font="katagami"`. Dark mode follows `data-color-scheme` on `<html>` (set by ui-sdk's colour-scheme preference; `data-theme` works too) and falls back to the OS setting. Don't use Tailwind's `dark:` for colours: the semantic tokens switch on their own.
 
-Without Tailwind, `design.css` alone gives you the variables plus `.bedrock-display` … `.bedrock-code` type classes.
+Without Tailwind, `design.css` alone gives you the variables plus `.bedrock-hero` … `.bedrock-code` type classes.
 
 ### React Native / Expo
 

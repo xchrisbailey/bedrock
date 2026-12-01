@@ -231,7 +231,7 @@ data class BedrockColors(
     val primaryText: Color,
     /** Highlights, badges, illustrations. Not for small text. */
     val accent: Color,
-    /** Text on accent fill. */
+    /** Text on accent fill. Stays dark in both schemes; never put text on accent. */
     val onAccent: Color,
     /** Tinted accent backgrounds. */
     val accentSubtle: Color,
@@ -257,8 +257,10 @@ data class BedrockColors(
     val successSubtle: Color,
     /** Success text. */
     val successText: Color,
-    /** Warning fills/icons (use dark text on it). */
+    /** Warning fills/icons (use on-warning text on it). */
     val warning: Color,
+    /** Text on warning fill. Stays dark in both schemes. */
+    val onWarning: Color,
     /** Warning banner background. */
     val warningSubtle: Color,
     /** Warning text. */
@@ -303,6 +305,7 @@ val BedrockLightColors = BedrockColors(
     successSubtle = BedrockPalette.Sage100,
     successText = BedrockPalette.Sage700,
     warning = BedrockPalette.Amber400,
+    onWarning = BedrockPalette.Graphite900,
     warningSubtle = BedrockPalette.Amber100,
     warningText = BedrockPalette.Amber700,
     danger = BedrockPalette.Crimson600,
@@ -341,6 +344,7 @@ val BedrockDarkColors = BedrockColors(
     successSubtle = BedrockPalette.Sage900,
     successText = BedrockPalette.Sage300,
     warning = BedrockPalette.Amber400,
+    onWarning = BedrockPalette.Graphite900,
     warningSubtle = BedrockPalette.Amber900,
     warningText = BedrockPalette.Amber300,
     danger = BedrockPalette.Crimson400,

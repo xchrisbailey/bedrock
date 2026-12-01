@@ -35,6 +35,7 @@
   --color-success-subtle: var(--bedrock-success-subtle);
   --color-success-text: var(--bedrock-success-text);
   --color-warning: var(--bedrock-warning);
+  --color-on-warning: var(--bedrock-on-warning);
   --color-warning-subtle: var(--bedrock-warning-subtle);
   --color-warning-text: var(--bedrock-warning-text);
   --color-danger: var(--bedrock-danger);

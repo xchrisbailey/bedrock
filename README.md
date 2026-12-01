@@ -97,7 +97,7 @@ Text("Hello")
 
 ### Android (Compose)
 
-Copy `dist/android/BedrockTokens.kt` into a module (package `design.bedrock`) and pick `BedrockLightColors` or `BedrockDarkColors` with `isSystemInDarkTheme()`. There's no Gradle module yet; add one if an Android project needs it.
+Copy `dist/android/BedrockTokens.kt` into a module (package `design.bedrock`) and pick `BedrockLightColors` or `BedrockDarkColors` with `isSystemInDarkTheme()`. `android/` is a Gradle library module that compiles this file against Compose; CI uses it to check the Kotlin builds.
 
 ## Palette
 
@@ -138,8 +138,6 @@ Requires Node 22.18+ (the build runs TypeScript directly). Install with `npm ci`
 
 - `npm run check`: Oxlint (Cloudflare preset), Oxfmt, `tsc`, and the tests in `design/test`.
 - `npm run build:check`: rebuilds and fails if the committed outputs changed.
-- CI also builds the Swift package for macOS and iOS.
+- CI also builds the Swift package for macOS, iOS and watchOS, and compiles the Compose tokens with Gradle (`android/`).
 
-`design/contrast.json` lists every pair that must pass, with its minimum (4.5:1 for text, 3:1 for fills and control borders, 1.5:1 for the `warning` fill), checked in both schemes by the build and the tests. Its `knownGaps` are pairs the rules promise but the tokens don't meet yet; they're printed as warnings and test TODOs:
-
-- In dark mode, `text` on `warning` (2.1:1) and `text` on `accent` (2.5:1) fail, because `text` turns light. Use `on-accent` on accent; warning needs an `on-warning` token.
+`design/contrast.json` lists every pair that must pass, with its minimum (4.5:1 for text, 3:1 for fills and control borders, 1.5:1 for the `accent`, `warning` and `reward` fills, which carry `on-*` text rather than standing alone), checked in both schemes by the build and the tests. Its optional `knownGaps` are pairs the rules promise but the tokens don't meet yet; they're printed as warnings and test TODOs. There are none right now. Text on `accent`, `warning` and `reward` fills uses their `on-*` tokens, which stay dark in both schemes.

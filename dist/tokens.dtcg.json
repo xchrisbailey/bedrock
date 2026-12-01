@@ -1154,7 +1154,7 @@
       "on-accent": {
         "$type": "color",
         "$value": "{palette.graphite.900}",
-        "$description": "Text on accent fill."
+        "$description": "Text on accent fill. Stays dark in both schemes; never put text on accent."
       },
       "accent-subtle": {
         "$type": "color",
@@ -1219,7 +1219,12 @@
       "warning": {
         "$type": "color",
         "$value": "{palette.amber.400}",
-        "$description": "Warning fills/icons (use dark text on it)."
+        "$description": "Warning fills/icons (use on-warning text on it)."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "{palette.graphite.900}",
+        "$description": "Text on warning fill. Stays dark in both schemes."
       },
       "warning-subtle": {
         "$type": "color",
@@ -1336,7 +1341,7 @@
       "on-accent": {
         "$type": "color",
         "$value": "{palette.graphite.900}",
-        "$description": "Text on accent fill."
+        "$description": "Text on accent fill. Stays dark in both schemes; never put text on accent."
       },
       "accent-subtle": {
         "$type": "color",
@@ -1401,7 +1406,12 @@
       "warning": {
         "$type": "color",
         "$value": "{palette.amber.400}",
-        "$description": "Warning fills/icons (use dark text on it)."
+        "$description": "Warning fills/icons (use on-warning text on it)."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "{palette.graphite.900}",
+        "$description": "Text on warning fill. Stays dark in both schemes."
       },
       "warning-subtle": {
         "$type": "color",

@@ -116,7 +116,7 @@
         "light": "{palette.graphite.900}",
         "dark": "{palette.graphite.900}"
       },
-      "$description": "Text on accent fill."
+      "$description": "Text on accent fill. Stays dark in both schemes; never put text on accent."
     },
     "accent-subtle": {
       "$value": {
@@ -207,7 +207,14 @@
         "light": "{palette.amber.400}",
         "dark": "{palette.amber.400}"
       },
-      "$description": "Warning fills/icons (use dark text on it)."
+      "$description": "Warning fills/icons (use on-warning text on it)."
+    },
+    "on-warning": {
+      "$value": {
+        "light": "{palette.graphite.900}",
+        "dark": "{palette.graphite.900}"
+      },
+      "$description": "Text on warning fill. Stays dark in both schemes."
     },
     "warning-subtle": {
       "$value": {

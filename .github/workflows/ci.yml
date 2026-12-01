@@ -34,3 +34,20 @@ jobs:
         run: xcodebuild build -scheme Bedrock -destination 'generic/platform=iOS' -quiet
       - name: Build for watchOS
         run: xcodebuild build -scheme Bedrock -destination 'generic/platform=watchOS' -quiet
+
+  android:
+    name: Android (Compose) tokens
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      # Compiles dist/android/BedrockTokens.kt against Compose. The runner's Android SDK is used.
+      - name: Compile
+        run: ./gradlew --no-daemon compileReleaseKotlin

@@ -262,6 +262,7 @@
   --bedrock-success-subtle: var(--bedrock-sage-100);
   --bedrock-success-text: var(--bedrock-sage-700);
   --bedrock-warning: var(--bedrock-amber-400);
+  --bedrock-on-warning: var(--bedrock-graphite-900);
   --bedrock-warning-subtle: var(--bedrock-amber-100);
   --bedrock-warning-text: var(--bedrock-amber-700);
   --bedrock-danger: var(--bedrock-crimson-600);
@@ -302,6 +303,7 @@
   --bedrock-success-subtle: var(--bedrock-sage-900);
   --bedrock-success-text: var(--bedrock-sage-300);
   --bedrock-warning: var(--bedrock-amber-400);
+  --bedrock-on-warning: var(--bedrock-graphite-900);
   --bedrock-warning-subtle: var(--bedrock-amber-900);
   --bedrock-warning-text: var(--bedrock-amber-300);
   --bedrock-danger: var(--bedrock-crimson-400);
@@ -342,6 +344,7 @@
     --bedrock-success-subtle: var(--bedrock-sage-900);
     --bedrock-success-text: var(--bedrock-sage-300);
     --bedrock-warning: var(--bedrock-amber-400);
+    --bedrock-on-warning: var(--bedrock-graphite-900);
     --bedrock-warning-subtle: var(--bedrock-amber-900);
     --bedrock-warning-text: var(--bedrock-amber-300);
     --bedrock-danger: var(--bedrock-crimson-400);

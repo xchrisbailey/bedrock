@@ -35,7 +35,7 @@ public enum Colors {
     public static let primaryText = Color(light: Palette.indigo700, dark: Palette.indigo300)
     /// Highlights, badges, illustrations. Not for small text.
     public static let accent = Color(light: Palette.coral500, dark: Palette.coral400)
-    /// Text on accent fill.
+    /// Text on accent fill. Stays dark in both schemes; never put text on accent.
     public static let onAccent = Color(light: Palette.graphite900, dark: Palette.graphite900)
     /// Tinted accent backgrounds.
     public static let accentSubtle = Color(light: Palette.coral100, dark: Palette.coral900)
@@ -61,8 +61,10 @@ public enum Colors {
     public static let successSubtle = Color(light: Palette.sage100, dark: Palette.sage900)
     /// Success text.
     public static let successText = Color(light: Palette.sage700, dark: Palette.sage300)
-    /// Warning fills/icons (use dark text on it).
+    /// Warning fills/icons (use on-warning text on it).
     public static let warning = Color(light: Palette.amber400, dark: Palette.amber400)
+    /// Text on warning fill. Stays dark in both schemes.
+    public static let onWarning = Color(light: Palette.graphite900, dark: Palette.graphite900)
     /// Warning banner background.
     public static let warningSubtle = Color(light: Palette.amber100, dark: Palette.amber900)
     /// Warning text.

@@ -13,7 +13,7 @@ Set the project up from Bedrock:
 3. **New web project.** Choose Rat Stack or Vite+ (rules section A3) and scaffold it. On Vite+, an app that needs SSR or server functions uses TanStack Start, and TanStack libraries are the default throughout (rules section A4).
 4. **JS/TS tooling.** Vite+: copy `templates/vite-plus/vite.config.ts`. Rat Stack: keep its own. Anything else: install the tools and copy `templates/js/*` (rules section A5).
 5. **SwiftUI projects.** Install the SwiftUI Pro skill (rules section A6). Add Bedrock as a Swift package dependency (the repo URL; `Package.swift` is at the root) and use the `Bedrock` library.
-6. **Web and Expo projects.** Install Emil Kowalski's skills (rules section A7).
+6. **Web and Expo projects.** Install Emil Kowalski's skills (rules section A7). For designing websites, install Hallmark (rules section A8).
 7. **Design tokens for web and Expo.** Run `npm i github:xchrisbailey/bedrock` with the project's package manager.
    - Web: import `bedrock/design.css` and `bedrock/design.tailwind.css`, then install ui-sdk (rules section B4). In Rat Stack, set its CSS tokens from Bedrock's design tokens instead.
    - Expo: import from `bedrock/tokens` (rules section B5).
@@ -33,5 +33,6 @@ Then follow the project's `AGENTS.md`.
 - `dist/` and `swift/Sources/Bedrock/Generated/` are generated. Never edit them by hand. Run `npm run build`: it checks contrast first and stops if a pair drops below its minimum. Commit the generated files together with the source change; CI fails if they're out of sync.
 - Run `npm run palette` only when changing extended hues (it needs Python 3).
 - A new semantic colour needs light and dark values, a `$description`, and an entry in `design/contrast.json` if it carries text or must stand out against `bg`.
+- Changing a Compose output (`design/build/formats`) needs the Android compile to pass: `cd android && ./gradlew compileReleaseKotlin` (JDK 17 and an Android SDK). CI runs it on every PR.
 - Before finishing: `npm run check` and `npm run build:check`.
 - Keep `rules/AGENTS.md` short and imperative. Every rule should be checkable.

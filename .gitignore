@@ -6,3 +6,8 @@ node_modules/
 .swiftpm/
 *.xcodeproj/xcuserdata/
 __pycache__/
+
+# Android (Gradle)
+android/.gradle/
+android/build/
+android/local.properties

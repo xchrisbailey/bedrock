@@ -37,7 +37,7 @@ Matt Pocock's skills (https://github.com/mattpocock/skills) are the default way 
 - Don't skip ahead. Without a spec and tickets from this flow, don't start implementing a feature. Small, self-contained fixes such as a typo or a one-file bug can go straight to code; say that you did.
 - Move to the next step only when Chris says to, unless he asked for the whole flow end to end.
 - Read the glossary and ADRs that `grill-with-docs` maintains before planning, and use their terms in code, specs and tickets.
-- `implement-spec`'s review doesn't replace the gate: A8 still applies before you report done.
+- `implement-spec`'s review doesn't replace the gate: A9 still applies before you report done.
 - If `retro` suggests something that would help every project, such as a new rule or check, say so, so it can go into Bedrock.
 - Other skills in the set, such as `diagnosing-bugs` and `tdd`, are fine where they fit. The five-step flow stays the default.
 
@@ -139,11 +139,22 @@ In web work, a TanStack library is the default whenever one covers the need. Che
   - Component libraries are fixed by these rules: ui-sdk on the web, Effect UI in Rat Stack, native controls in SwiftUI. Use `pick-ui-library` only for a need those don't cover, such as toasts, and ask Chris before adding the library it recommends.
   - When Emil's skills and Bedrock's design rules conflict, mention it in your summary.
 
-## A8. Before you finish
+## A8. Designing sites: Hallmark
+
+- Design websites and web pages with Hallmark (https://www.usehallmark.com/), an open-source design skill for coding agents. That covers new sites, landing and marketing pages, and redesigns of existing pages.
+- If it isn't installed, install it: `npx skills add nutlope/hallmark -g`. If `npx` is missing, stop and ask.
+- Build with `/hallmark <prompt>`; redesign with `/hallmark redesign <path>`. Give it real material (copy, numbers, screenshots, photos) rather than letting it invent placeholders.
+- **Precedence:**
+  - Hallmark decides page design: layout, composition, hierarchy, imagery and copy structure.
+  - Bedrock's design tokens and Part B still decide colours, type, spacing and radius. Don't use Hallmark's themes; apply Bedrock's tokens to its layouts.
+  - When Hallmark and Bedrock's design rules conflict, mention it in your summary.
+
+## A9. Before you finish
 
 - JS/TS: the project's gate passes. Vite+: `vp check` and `vp test`. Rat Stack: `pnpm turbo run check test build --summarize`. Otherwise: `npm run check` and the relevant tests.
 - Swift: the project builds, the relevant tests pass, and the SwiftUI Pro review is done.
 - Web/Expo UI: `review-animations` and `break-ui` are done where A7 asks for them.
+- Sites designed with Hallmark (A8): it has linted and reviewed the page.
 - Report what you ran, what passed, and anything you couldn't check. Don't claim something works if you didn't run it.
 
 # Part B: Design
@@ -151,14 +162,14 @@ In web work, a TanStack library is the default whenever one covers the need. Che
 ## B1. Tokens only
 
 - **Do not write raw colour values** in app code: no hex, `rgb()`, `hsl()`, `oklch()`, SwiftUI `Color.blue` or `Color(red:…)`, and no Tailwind default palette classes (`bg-gray-100`, `text-blue-600`). Every colour comes from Bedrock's tokens.
-- **Use semantic tokens first:** `bg`, `bg-surface`, `bg-subtle`, `bg-muted`, `border`, `border-strong`, `text`, `text-muted`, `text-subtle`, `primary`, `primary-hover`, `on-primary`, `primary-subtle`, `primary-text`, `accent*`, `reward*`, `info*`, `success*`, `warning*`, `danger*`, `on-danger`.
+- **Use semantic tokens first:** `bg`, `bg-surface`, `bg-subtle`, `bg-muted`, `border`, `border-strong`, `text`, `text-muted`, `text-subtle`, `primary`, `primary-hover`, `on-primary`, `primary-subtle`, `primary-text`, `accent*`, `reward*`, `info*`, `success*`, `warning*`, `on-warning`, `danger*`, `on-danger`.
 - **Use raw ramps only for** charts, tags, avatars and illustration (`teal-500`, `clay-300`…). Never use a ramp for text, backgrounds or borders of standard UI.
 - **Spacing is a 4px grid**: Tailwind `p-1`…`p-16`, Swift `Space.s1`…`Space.s16`. No arbitrary values (`p-[13px]`, `mt-[7px]`).
 - **Radius**: `xs` 4 · `sm` 6 · `md` 10 · `lg` 14 · `xl` 20 · `full`. Buttons and cards use `md`, sheets use `lg`, pills and avatars use `full`.
 - **Type styles only**: `hero`, `display`, `title1`, `title2`, `title3`, `body`, `callout`, `caption`, `code`. No ad-hoc font sizes or weights. `hero` is for one glanceable number per screen at most.
 - **Numbers that must line up** (timers, weights, counts, tables) use the style's mono variant: Swift `.bedrockType(.title2.numeric)`, web `font-mono` with the type class.
 - **Pairings that pass contrast:**
-  - Text on a fill: `on-primary` on `primary`, `on-danger` on `danger`, `on-accent` on `accent`, `on-reward` on `reward`, `text` on `warning`.
+  - Text on a fill: `on-primary` on `primary`, `on-danger` on `danger`, `on-accent` on `accent`, `on-reward` on `reward`, `on-warning` on `warning`. Never put `text` on `accent`, `warning` or `reward`: it turns light in dark mode.
   - Tinted fills: `*-text` on `*-subtle`.
   - `text-subtle` is for placeholders and disabled states only.
 - **Missing token?** Don't invent a one-off. Name the role you need in your summary so it can be added to Bedrock (`design/tokens/semantic.json`, then `npm run build`). Never edit Bedrock's generated files inside a project.

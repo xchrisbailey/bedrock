@@ -237,6 +237,7 @@ export declare const themes: {
     readonly successSubtle: "#def1db";
     readonly successText: "#435942";
     readonly warning: "#e0a23b";
+    readonly onWarning: "#1f1e1c";
     readonly warningSubtle: "#ffe7c8";
     readonly warningText: "#6f4a03";
     readonly danger: "#c13b3a";
@@ -274,6 +275,7 @@ export declare const themes: {
     readonly successSubtle: "#1a2817";
     readonly successText: "#aec5ab";
     readonly warning: "#e0a23b";
+    readonly onWarning: "#1f1e1c";
     readonly warningSubtle: "#332000";
     readonly warningText: "#e4b46c";
     readonly danger: "#f17870";
@@ -313,6 +315,7 @@ export declare const color: {
   readonly successSubtle: "var(--bedrock-success-subtle)";
   readonly successText: "var(--bedrock-success-text)";
   readonly warning: "var(--bedrock-warning)";
+  readonly onWarning: "var(--bedrock-on-warning)";
   readonly warningSubtle: "var(--bedrock-warning-subtle)";
   readonly warningText: "var(--bedrock-warning-text)";
   readonly danger: "var(--bedrock-danger)";
@@ -352,6 +355,7 @@ export declare const cssVars: {
     readonly successSubtle: "var(--bedrock-success-subtle)";
     readonly successText: "var(--bedrock-success-text)";
     readonly warning: "var(--bedrock-warning)";
+    readonly onWarning: "var(--bedrock-on-warning)";
     readonly warningSubtle: "var(--bedrock-warning-subtle)";
     readonly warningText: "var(--bedrock-warning-text)";
     readonly danger: "var(--bedrock-danger)";

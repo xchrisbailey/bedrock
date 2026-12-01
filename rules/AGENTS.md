@@ -292,17 +292,30 @@ export function Select({
 - Add the `Bedrock` Swift package from the repo URL (Package.swift is at its root) and `import Bedrock`. Use `Colors.*`, `Palette.*` (ramps only, per B1), `Space.*`, `Radius.*` and `.bedrockType(_:)`.
 - **Native controls first**: `Button`, `Toggle`, `Picker`, `Menu`, `List`, `Form`, `NavigationStack` / `NavigationSplitView`, `.sheet`, `.inspector`, `.searchable`, `.toolbar`, `.contextMenu`. Theme them with Bedrock's tokens rather than rebuilding them.
 - Set `.tint(Colors.primary)` once at the app root. Backgrounds use `Colors.bg`, and grouped content uses `Colors.bgSurface` with `.scrollContentBackground(.hidden)` where needed.
-- Button styles: `.borderedProminent` for the one primary action, `.bordered` or `.plain` for the rest, and `role: .destructive` for destructive actions. Write a custom `ButtonStyle` only to match a Bedrock design pattern, and put it in `DesignSystem/`.
+- Button styles in content: `.borderedProminent` for the one primary action, `.bordered` or `.plain` for the rest, and `role: .destructive` for destructive actions. Write a custom `ButtonStyle` only to match a Bedrock design pattern, and put it in `DesignSystem/`. Floating buttons follow Liquid Glass below.
 - Text uses `.bedrockType(...)` plus `Colors.text` / `Colors.textMuted`. Never write `.font(.system(size:))` with a literal size; Dynamic Type has to work.
-- System materials (`.regularMaterial`, Liquid Glass) are fine for floating chrome such as toolbars, sidebars and overlays. Content surfaces stay on Bedrock colours.
+- Floating chrome uses Liquid Glass (below). Content surfaces stay on Bedrock colours.
 - Build a custom component only when no native control fits. It must support Dynamic Type, VoiceOver labels and traits, Reduce Motion, and both appearances, with a `#Preview` for light and one for dark.
 - No hardcoded colours, magic-number paddings or corner radii outside `Space` / `Radius`.
+
+### Liquid Glass
+
+Apps on iOS 26 / macOS 26 or later use Liquid Glass for every floating control layer.
+
+- **Where:** tab bars, toolbars and navigation bars, sidebars, floating buttons, toolbar search fields, and sheets at partial heights. Content (lists, cards, forms, reading text, photos) stays on Bedrock surfaces (`Colors.bg`, `Colors.bgSurface`) and scrolls under the glass.
+- **System first:** standard `TabView`, `NavigationStack` / `NavigationSplitView`, `.toolbar`, `.searchable` and `.sheet` are glass on their own. Don't cover them with `.toolbarBackground(...)`, an opaque `.background` or a `.presentationBackground` colour.
+- **Custom floating controls** use `.glassEffect()` (`.regular`, in a `Capsule` or `.rect(cornerRadius: Radius.lg)`). Group neighbouring glass controls in one `GlassEffectContainer` so they blend and morph together.
+- **Buttons on glass:** `.buttonStyle(.glass)`, and `.buttonStyle(.glassProminent)` for the one primary action, which picks up `.tint(Colors.primary)`. Buttons inside content keep `.borderedProminent` / `.bordered`.
+- **Tint sparingly:** only the primary action is tinted. Signal colours tint glass only to show state.
+- **Never fake it:** on iOS 26 / macOS 26, no `.blur`, materials or translucent Bedrock colours standing in for glass, and never glass on glass.
+- **Accessibility:** leave Reduce Transparency and Increase Contrast to the system. Check each glass screen with both on, in light and dark.
+- **Older OS versions:** an app that also runs before iOS 26 / macOS 26 gates custom glass with `if #available(iOS 26, macOS 26, *)` and falls back to `.regularMaterial`.
 
 ### watchOS
 
 - Bedrock's tokens build for watchOS. The watch is always dark: `Colors` resolve to their dark values, and `Colors.bg` is true black. Platters and cards use `Colors.bgSurface`.
 - Words use the system font (SF Compact). Apply `.bedrockFontSet(FontSet.geist.monoOnly)` (or `.katagami.monoOnly`) at the watch app root, so `.numeric` styles keep the set's figures.
-- Prefer the system's watch controls and layouts: `List`, `NavigationStack`, `TabView` with `.verticalPage`, `.toolbar`. Keep one glanceable number per screen, in `.display.numeric`.
+- Prefer the system's watch controls and layouts: `List`, `NavigationStack`, `TabView` with `.verticalPage`, `.toolbar`. watchOS 26 controls and toolbars are glass on their own; the Liquid Glass rules above apply. Keep one glanceable number per screen, in `.display.numeric`.
 
 # Never
 
@@ -321,6 +334,7 @@ export function Select({
 - Never reimplement focus, keyboard or popup behaviour by hand.
 - Never edit Bedrock's generated files (`design.css`, `tokens.js`, `Palette.swift`…) inside a project.
 - Never use `warning` (amber), `accent` (coral) or `reward` (gold) as text colours; use their `*-text` tokens.
+- Never fake Liquid Glass with blur, materials or translucent colours, or hide system glass behind an opaque bar background (B6).
 
 ## Project
 

@@ -15,6 +15,29 @@ public extension View {
     }
 }
 
+public extension Font {
+    /// A type style as a plain `Font`, for places a view modifier can't reach: a run of an
+    /// `AttributedString`, or a chart's `AxisValueLabel`. Prefer `.bedrockType(_:)` on views,
+    /// which also sets tracking and line height.
+    ///
+    /// The font scales with Dynamic Type. Pass the environment's font set, and `bold: true`
+    /// when `legibilityWeight` is `.bold`.
+    static func bedrock(_ style: TypeStyle, fontSet: FontSet = .system, bold: Bool = false) -> Font {
+        let weight = bold ? style.weight.bolder : style.weight
+        if let family = fontSet.family(for: style.role) {
+            return .custom(family, size: style.size, relativeTo: style.textStyle).weight(weight)
+        }
+        // A system font can only follow Dynamic Type through its text style, so a role
+        // without a family takes the system's size for that style rather than the token's.
+        let design: Font.Design = switch style.role {
+        case .sans: .default
+        case .mono: .monospaced
+        case .serif: .serif
+        }
+        return .system(style.textStyle, design: design, weight: weight)
+    }
+}
+
 struct BedrockTypeModifier: ViewModifier {
     let style: TypeStyle
 

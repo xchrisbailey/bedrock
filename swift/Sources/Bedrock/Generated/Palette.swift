@@ -339,4 +339,34 @@ public enum Palette {
     public static let clay800 = Color(bedrockHex: 0x54301B)
     /// Clay 900. oklch(0.26 0.051 51).
     public static let clay900 = Color(bedrockHex: 0x371C0B)
+
+    /// The ramps, for iterating or picking one by name: `Palette.ramp(.teal)[600]`.
+    public enum Hue: String, CaseIterable, Sendable {
+        case paper, stone, slate, graphite, indigo, sky, coral, amber, sage, crimson, rose, plum, violet, teal, moss, clay
+    }
+
+    /// The steps every ramp has.
+    public static let steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]
+
+    /// All swatches of one ramp, by step.
+    public static func ramp(_ hue: Hue) -> [Int: Color] {
+        switch hue {
+        case .paper: [50: paper50, 100: paper100, 200: paper200, 300: paper300, 400: paper400, 500: paper500, 600: paper600, 700: paper700, 800: paper800, 900: paper900]
+        case .stone: [50: stone50, 100: stone100, 200: stone200, 300: stone300, 400: stone400, 500: stone500, 600: stone600, 700: stone700, 800: stone800, 900: stone900]
+        case .slate: [50: slate50, 100: slate100, 200: slate200, 300: slate300, 400: slate400, 500: slate500, 600: slate600, 700: slate700, 800: slate800, 900: slate900]
+        case .graphite: [50: graphite50, 100: graphite100, 200: graphite200, 300: graphite300, 400: graphite400, 500: graphite500, 600: graphite600, 700: graphite700, 800: graphite800, 900: graphite900]
+        case .indigo: [50: indigo50, 100: indigo100, 200: indigo200, 300: indigo300, 400: indigo400, 500: indigo500, 600: indigo600, 700: indigo700, 800: indigo800, 900: indigo900]
+        case .sky: [50: sky50, 100: sky100, 200: sky200, 300: sky300, 400: sky400, 500: sky500, 600: sky600, 700: sky700, 800: sky800, 900: sky900]
+        case .coral: [50: coral50, 100: coral100, 200: coral200, 300: coral300, 400: coral400, 500: coral500, 600: coral600, 700: coral700, 800: coral800, 900: coral900]
+        case .amber: [50: amber50, 100: amber100, 200: amber200, 300: amber300, 400: amber400, 500: amber500, 600: amber600, 700: amber700, 800: amber800, 900: amber900]
+        case .sage: [50: sage50, 100: sage100, 200: sage200, 300: sage300, 400: sage400, 500: sage500, 600: sage600, 700: sage700, 800: sage800, 900: sage900]
+        case .crimson: [50: crimson50, 100: crimson100, 200: crimson200, 300: crimson300, 400: crimson400, 500: crimson500, 600: crimson600, 700: crimson700, 800: crimson800, 900: crimson900]
+        case .rose: [50: rose50, 100: rose100, 200: rose200, 300: rose300, 400: rose400, 500: rose500, 600: rose600, 700: rose700, 800: rose800, 900: rose900]
+        case .plum: [50: plum50, 100: plum100, 200: plum200, 300: plum300, 400: plum400, 500: plum500, 600: plum600, 700: plum700, 800: plum800, 900: plum900]
+        case .violet: [50: violet50, 100: violet100, 200: violet200, 300: violet300, 400: violet400, 500: violet500, 600: violet600, 700: violet700, 800: violet800, 900: violet900]
+        case .teal: [50: teal50, 100: teal100, 200: teal200, 300: teal300, 400: teal400, 500: teal500, 600: teal600, 700: teal700, 800: teal800, 900: teal900]
+        case .moss: [50: moss50, 100: moss100, 200: moss200, 300: moss300, 400: moss400, 500: moss500, 600: moss600, 700: moss700, 800: moss800, 900: moss900]
+        case .clay: [50: clay50, 100: clay100, 200: clay200, 300: clay300, 400: clay400, 500: clay500, 600: clay600, 700: clay700, 800: clay800, 900: clay900]
+        }
+    }
 }

@@ -16,8 +16,9 @@ const semantic = (model: Model, scheme: ColorScheme): Array<string> => [
  * design.css: every token as a `--bedrock-*` custom property.
  *
  * Light is the default. Dark applies with `data-color-scheme="dark"` on any
- * element (ui-sdk's colour-scheme preference sets it on <html>), or from the OS
- * setting when no scheme is forced. `data-font` on any element swaps the font set.
+ * element (ui-sdk's colour-scheme preference sets it on <html>), with
+ * `data-theme` accepted as an alias, or from the OS setting when no scheme is
+ * forced. `data-font` on any element swaps the font set.
  */
 export const css = (model: Model): string => {
   const root = [
@@ -53,9 +54,9 @@ export const css = (model: Model): string => {
   return [
     `/* ${header('Bedrock design tokens.')} */`,
     block(':root', root),
-    block(':root,\n[data-color-scheme="light"]', semantic(model, 'light')),
-    block('[data-color-scheme="dark"]', semantic(model, 'dark')),
-    `@media (prefers-color-scheme: dark) {\n${block(':root:not([data-color-scheme="light"])', semantic(model, 'dark')).replaceAll(/^/gm, '  ')}\n}`,
+    block(':root,\n[data-color-scheme="light"],\n[data-theme="light"]', semantic(model, 'light')),
+    block('[data-color-scheme="dark"],\n[data-theme="dark"]', semantic(model, 'dark')),
+    `@media (prefers-color-scheme: dark) {\n${block(':root:not([data-color-scheme="light"]):not([data-theme="light"])', semantic(model, 'dark')).replaceAll(/^/gm, '  ')}\n}`,
     '/* Font sets: <html data-font="geist|katagami">. */',
     ...fontSets,
     '/* Type styles for plain CSS. Tailwind projects use text-display, text-body… instead. */',

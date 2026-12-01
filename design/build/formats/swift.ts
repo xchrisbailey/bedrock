@@ -44,6 +44,26 @@ ${model.palette
       .join('\n'),
   )
   .join('\n\n')}
+
+    /// The ramps, for iterating or picking one by name: \`Palette.ramp(.teal)[600]\`.
+    public enum Hue: String, CaseIterable, Sendable {
+        case ${model.palette.map((ramp) => ramp.name).join(', ')}
+    }
+
+    /// The steps every ramp has.
+    public static let steps = [${(model.palette[0]?.swatches ?? []).map((s) => s.step).join(', ')}]
+
+    /// All swatches of one ramp, by step.
+    public static func ramp(_ hue: Hue) -> [Int: Color] {
+        switch hue {
+${model.palette
+  .map(
+    (ramp) =>
+      `        case .${ramp.name}: [${ramp.swatches.map((s) => `${s.step}: ${ramp.name}${s.step}`).join(', ')}]`,
+  )
+  .join('\n')}
+        }
+    }
 }
 `;
 

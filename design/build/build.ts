@@ -3,15 +3,17 @@
  *
  *   npm run build
  *
- * Style Dictionary reads and resolves the DTCG source; each format in ./formats
- * turns the resolved tokens into one file. To add a platform, write a format
- * and add an entry to `outputs` below.
+ * Style Dictionary reads and resolves the DTCG source. The contrast pairs in
+ * design/contrast.json are checked first, and the build stops if one fails.
+ * Then each format in ./formats turns the resolved tokens into one file. To add
+ * a platform, write a format and add an entry to `outputs` below.
  */
 import { readFile } from 'node:fs/promises';
 
 import StyleDictionary from 'style-dictionary';
 import type { Dictionary } from 'style-dictionary/types';
 
+import { checkContrast, describeResult, parseContrastSpec } from './contrast.ts';
 import { compose } from './formats/compose.ts';
 import { css } from './formats/css.ts';
 import { dtcg } from './formats/dtcg.ts';
@@ -23,7 +25,9 @@ import type { Model } from './model.ts';
 
 const root = new URL('../../', import.meta.url).pathname;
 
-const fontSource = toJson(JSON.parse(await readFile(`${root}design/tokens/font.json`, 'utf8')));
+const readJson = async (path: string) => toJson(JSON.parse(await readFile(`${root}${path}`, 'utf8')));
+const fontSource = await readJson('design/tokens/font.json');
+const contrastSpec = parseContrastSpec(await readJson('design/contrast.json'));
 const model = (dictionary: Dictionary): Model => describeFontSets(buildModel(dictionary), fontSource);
 
 /** Output file (relative to the repo root) → how to write it. */
@@ -55,5 +59,17 @@ const sd = new StyleDictionary({
     },
   },
 });
+
+const resolved = model(await sd.getPlatformTokens('bedrock'));
+
+const failures = checkContrast(resolved, contrastSpec.pairs).filter((r) => !r.pass);
+if (failures.length > 0) {
+  throw new Error(`Contrast check failed:\n${failures.map((r) => `  ${describeResult(r)}`).join('\n')}`);
+}
+for (const gap of contrastSpec.knownGaps) {
+  for (const r of checkContrast(resolved, [gap]).filter((result) => !result.pass)) {
+    console.warn(`Known contrast gap, ${describeResult(r)}. ${gap.note}`);
+  }
+}
 
 await sd.buildAllPlatforms();

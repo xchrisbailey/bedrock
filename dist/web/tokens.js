@@ -263,6 +263,40 @@ export const themes = {
   }
 };
 
+export const color = {
+  "bg": "var(--bedrock-bg)",
+  "bgSurface": "var(--bedrock-bg-surface)",
+  "bgSubtle": "var(--bedrock-bg-subtle)",
+  "bgMuted": "var(--bedrock-bg-muted)",
+  "border": "var(--bedrock-border)",
+  "borderStrong": "var(--bedrock-border-strong)",
+  "text": "var(--bedrock-text)",
+  "textMuted": "var(--bedrock-text-muted)",
+  "textSubtle": "var(--bedrock-text-subtle)",
+  "primary": "var(--bedrock-primary)",
+  "primaryHover": "var(--bedrock-primary-hover)",
+  "onPrimary": "var(--bedrock-on-primary)",
+  "primarySubtle": "var(--bedrock-primary-subtle)",
+  "primaryText": "var(--bedrock-primary-text)",
+  "accent": "var(--bedrock-accent)",
+  "onAccent": "var(--bedrock-on-accent)",
+  "accentSubtle": "var(--bedrock-accent-subtle)",
+  "accentText": "var(--bedrock-accent-text)",
+  "info": "var(--bedrock-info)",
+  "infoSubtle": "var(--bedrock-info-subtle)",
+  "infoText": "var(--bedrock-info-text)",
+  "success": "var(--bedrock-success)",
+  "successSubtle": "var(--bedrock-success-subtle)",
+  "successText": "var(--bedrock-success-text)",
+  "warning": "var(--bedrock-warning)",
+  "warningSubtle": "var(--bedrock-warning-subtle)",
+  "warningText": "var(--bedrock-warning-text)",
+  "danger": "var(--bedrock-danger)",
+  "onDanger": "var(--bedrock-on-danger)",
+  "dangerSubtle": "var(--bedrock-danger-subtle)",
+  "dangerText": "var(--bedrock-danger-text)"
+};
+
 export const cssVars = {
   "colors": {
     "bg": "var(--bedrock-bg)",

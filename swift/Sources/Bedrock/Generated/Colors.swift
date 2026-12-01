@@ -3,9 +3,10 @@
 import SwiftUI
 
 /// Semantic colours. Each one resolves to its light or dark value from the current appearance.
+/// Apple Watch is always dark, and uses its own value where a token has one.
 public enum Colors {
-    /// App/page background (canvas).
-    public static let bg = Color(light: Palette.paper50, dark: Palette.graphite900)
+    /// App/page background (canvas). True black on Apple Watch.
+    public static let bg = Color(light: Palette.paper50, dark: Palette.graphite900, watchOS: Color(bedrockHex: 0x000000))
     /// Cards, sheets, popovers.
     public static let bgSurface = Color(light: Palette.graphite50, dark: Palette.paper900)
     /// Grouped rows, input fills, hover.
@@ -40,6 +41,14 @@ public enum Colors {
     public static let accentSubtle = Color(light: Palette.coral100, dark: Palette.coral900)
     /// Accent-tinted text.
     public static let accentText = Color(light: Palette.coral700, dark: Palette.coral300)
+    /// Achievements: a personal record, a milestone. Fills and icons (use on-reward text on it). Not for text.
+    public static let reward = Color(light: Palette.gold400, dark: Palette.gold400)
+    /// Text on reward fill.
+    public static let onReward = Color(light: Palette.graphite900, dark: Palette.graphite900)
+    /// Tinted reward backgrounds.
+    public static let rewardSubtle = Color(light: Palette.gold100, dark: Palette.gold900)
+    /// Reward-tinted text.
+    public static let rewardText = Color(light: Palette.gold700, dark: Palette.gold300)
     /// Info fills/icons.
     public static let info = Color(light: Palette.sky600, dark: Palette.sky400)
     /// Info banner background.

@@ -26,7 +26,7 @@ Then follow the project's `AGENTS.md`.
 
 - Sources of truth:
   - `design/tokens/*.json`: semantic colours (`semantic.json`), spacing, radius, fonts and type, in W3C DTCG format. See `design/README.md`.
-  - `design/tokens/palette.json`: the ramps. The 10 source ramps are sampled values; never regenerate or adjust them. The 6 extended hues come from `design/scripts/palette.py`.
+  - `design/tokens/palette.json`: the ramps. The 10 source ramps are sampled values; never regenerate or adjust them. The 7 extended hues come from `design/scripts/palette.py`.
   - `design/contrast.json`: the contrast pairs every build checks.
   - `rules/AGENTS.md`: the rules.
   - `templates/`: the config templates.

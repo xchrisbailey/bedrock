@@ -151,13 +151,14 @@ In web work, a TanStack library is the default whenever one covers the need. Che
 ## B1. Tokens only
 
 - **Do not write raw colour values** in app code: no hex, `rgb()`, `hsl()`, `oklch()`, SwiftUI `Color.blue` or `Color(red:…)`, and no Tailwind default palette classes (`bg-gray-100`, `text-blue-600`). Every colour comes from Bedrock's tokens.
-- **Use semantic tokens first:** `bg`, `bg-surface`, `bg-subtle`, `bg-muted`, `border`, `border-strong`, `text`, `text-muted`, `text-subtle`, `primary`, `primary-hover`, `on-primary`, `primary-subtle`, `primary-text`, `accent*`, `info*`, `success*`, `warning*`, `danger*`, `on-danger`.
+- **Use semantic tokens first:** `bg`, `bg-surface`, `bg-subtle`, `bg-muted`, `border`, `border-strong`, `text`, `text-muted`, `text-subtle`, `primary`, `primary-hover`, `on-primary`, `primary-subtle`, `primary-text`, `accent*`, `reward*`, `info*`, `success*`, `warning*`, `danger*`, `on-danger`.
 - **Use raw ramps only for** charts, tags, avatars and illustration (`teal-500`, `clay-300`…). Never use a ramp for text, backgrounds or borders of standard UI.
 - **Spacing is a 4px grid**: Tailwind `p-1`…`p-16`, Swift `Space.s1`…`Space.s16`. No arbitrary values (`p-[13px]`, `mt-[7px]`).
 - **Radius**: `xs` 4 · `sm` 6 · `md` 10 · `lg` 14 · `xl` 20 · `full`. Buttons and cards use `md`, sheets use `lg`, pills and avatars use `full`.
 - **Type styles only**: `display`, `title1`, `title2`, `title3`, `body`, `callout`, `caption`, `code`. No ad-hoc font sizes or weights.
+- **Numbers that must line up** (timers, weights, counts, tables) use the style's mono variant: Swift `.bedrockType(.title2.numeric)`, web `font-mono` with the type class.
 - **Pairings that pass contrast:**
-  - Text on a fill: `on-primary` on `primary`, `on-danger` on `danger`, `text` on `warning` or `accent`.
+  - Text on a fill: `on-primary` on `primary`, `on-danger` on `danger`, `on-accent` on `accent`, `on-reward` on `reward`, `text` on `warning`.
   - Tinted fills: `*-text` on `*-subtle`.
   - `text-subtle` is for placeholders and disabled states only.
 - **Missing token?** Don't invent a one-off. Name the role you need in your summary so it can be added to Bedrock (`design/tokens/semantic.json`, then `npm run build`). Never edit Bedrock's generated files inside a project.
@@ -192,7 +193,7 @@ Chris picks the font at project creation. It's either **Geist** (https://vercel.
 - The canvas is `bg` (warm paper), and cards sit on `bg-surface` with a `border` hairline. Use no pure white backgrounds.
 - **Borders over shadows.** Shadows belong only on floating layers: menus, popovers, dialogs, toasts.
 - **One primary action per view**, in `primary`. Secondary actions are neutral: `bg-subtle` fill or `border-strong` outline, with `text`.
-- Signal colours (`danger`, `warning`, `success`, `info`) mean state. Don't use them as decoration. `accent` (coral) is for highlights and empty states, never body text.
+- Signal colours (`danger`, `warning`, `success`, `info`) mean state. Don't use them as decoration. `accent` (coral) is for highlights and empty states, never body text. `reward` (gold) is for achievements only, such as a personal record or a milestone; its text uses `reward-text`.
 - No gradients, no emoji as icons, no coloured left-border cards, no blue-to-purple "AI" styling.
 - Icons: SF Symbols on Apple, `lucide-react` on the web. Default colour is `text-muted`; use the signal token when an icon shows state.
 - Motion: default to 150–200ms ease-out for enter and exit. On web and Expo, Emil's skills (A7) decide the details. Always honour `prefers-reduced-motion` / `accessibilityReduceMotion`.
@@ -297,6 +298,12 @@ export function Select({
 - Build a custom component only when no native control fits. It must support Dynamic Type, VoiceOver labels and traits, Reduce Motion, and both appearances, with a `#Preview` for light and one for dark.
 - No hardcoded colours, magic-number paddings or corner radii outside `Space` / `Radius`.
 
+### watchOS
+
+- Bedrock's tokens build for watchOS. The watch is always dark: `Colors` resolve to their dark values, and `Colors.bg` is true black. Platters and cards use `Colors.bgSurface`.
+- Words use the system font (SF Compact). Apply `.bedrockFontSet(FontSet.geist.monoOnly)` (or `.katagami.monoOnly`) at the watch app root, so `.numeric` styles keep the set's figures.
+- Prefer the system's watch controls and layouts: `List`, `NavigationStack`, `TabView` with `.verticalPage`, `.toolbar`. Keep one glanceable number per screen, in `.display.numeric`.
+
 # Never
 
 - Never start implementing a feature without going through the A2 flow, unless it's a small, self-contained fix.
@@ -313,7 +320,7 @@ export function Select({
 - Never use Tailwind `dark:` for colours.
 - Never reimplement focus, keyboard or popup behaviour by hand.
 - Never edit Bedrock's generated files (`design.css`, `tokens.js`, `Palette.swift`…) inside a project.
-- Never use `warning` (amber) or `accent` (coral) as text colours.
+- Never use `warning` (amber), `accent` (coral) or `reward` (gold) as text colours; use their `*-text` tokens.
 
 ## Project
 

@@ -6,7 +6,12 @@
         "light": "{palette.paper.50}",
         "dark": "{palette.graphite.900}"
       },
-      "$description": "App/page background (canvas)."
+      "$description": "App/page background (canvas). True black on Apple Watch.",
+      "$extensions": {
+        "bedrock": {
+          "watchOS": "#000000"
+        }
+      }
     },
     "bg-surface": {
       "$value": {
@@ -126,6 +131,34 @@
         "dark": "{palette.coral.300}"
       },
       "$description": "Accent-tinted text."
+    },
+    "reward": {
+      "$value": {
+        "light": "{palette.gold.400}",
+        "dark": "{palette.gold.400}"
+      },
+      "$description": "Achievements: a personal record, a milestone. Fills and icons (use on-reward text on it). Not for text."
+    },
+    "on-reward": {
+      "$value": {
+        "light": "{palette.graphite.900}",
+        "dark": "{palette.graphite.900}"
+      },
+      "$description": "Text on reward fill."
+    },
+    "reward-subtle": {
+      "$value": {
+        "light": "{palette.gold.100}",
+        "dark": "{palette.gold.900}"
+      },
+      "$description": "Tinted reward backgrounds."
+    },
+    "reward-text": {
+      "$value": {
+        "light": "{palette.gold.700}",
+        "dark": "{palette.gold.300}"
+      },
+      "$description": "Reward-tinted text."
     },
     "info": {
       "$value": {

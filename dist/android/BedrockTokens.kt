@@ -185,12 +185,23 @@ object BedrockPalette {
     val Clay700 = Color(0xFF73462C)
     val Clay800 = Color(0xFF54301B)
     val Clay900 = Color(0xFF371C0B)
+
+    val Gold50 = Color(0xFFF8F5ED)
+    val Gold100 = Color(0xFFF2EBD7)
+    val Gold200 = Color(0xFFE6D7AD)
+    val Gold300 = Color(0xFFD6BB71)
+    val Gold400 = Color(0xFFC29D24)
+    val Gold500 = Color(0xFFA48203)
+    val Gold600 = Color(0xFF846804)
+    val Gold700 = Color(0xFF664F00)
+    val Gold800 = Color(0xFF493802)
+    val Gold900 = Color(0xFF2E2200)
 }
 
 /** Semantic colours for one colour scheme. */
 @Immutable
 data class BedrockColors(
-    /** App/page background (canvas). */
+    /** App/page background (canvas). True black on Apple Watch. */
     val bg: Color,
     /** Cards, sheets, popovers. */
     val bgSurface: Color,
@@ -226,6 +237,14 @@ data class BedrockColors(
     val accentSubtle: Color,
     /** Accent-tinted text. */
     val accentText: Color,
+    /** Achievements: a personal record, a milestone. Fills and icons (use on-reward text on it). Not for text. */
+    val reward: Color,
+    /** Text on reward fill. */
+    val onReward: Color,
+    /** Tinted reward backgrounds. */
+    val rewardSubtle: Color,
+    /** Reward-tinted text. */
+    val rewardText: Color,
     /** Info fills/icons. */
     val info: Color,
     /** Info banner background. */
@@ -273,6 +292,10 @@ val BedrockLightColors = BedrockColors(
     onAccent = BedrockPalette.Graphite900,
     accentSubtle = BedrockPalette.Coral100,
     accentText = BedrockPalette.Coral700,
+    reward = BedrockPalette.Gold400,
+    onReward = BedrockPalette.Graphite900,
+    rewardSubtle = BedrockPalette.Gold100,
+    rewardText = BedrockPalette.Gold700,
     info = BedrockPalette.Sky600,
     infoSubtle = BedrockPalette.Sky100,
     infoText = BedrockPalette.Sky700,
@@ -307,6 +330,10 @@ val BedrockDarkColors = BedrockColors(
     onAccent = BedrockPalette.Graphite900,
     accentSubtle = BedrockPalette.Coral900,
     accentText = BedrockPalette.Coral300,
+    reward = BedrockPalette.Gold400,
+    onReward = BedrockPalette.Graphite900,
+    rewardSubtle = BedrockPalette.Gold900,
+    rewardText = BedrockPalette.Gold300,
     info = BedrockPalette.Sky400,
     infoSubtle = BedrockPalette.Sky900,
     infoText = BedrockPalette.Sky300,

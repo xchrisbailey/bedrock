@@ -6,7 +6,7 @@ The files in `tokens/` use the [W3C Design Tokens (DTCG)](https://www.designtoke
 
 | File              | Group     | Notes                                                                                                                                        |
 | ----------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `palette.json`    | `palette` | Raw ramps, `palette.<ramp>.<step>` with hex values. 16 ramps × 50–900.                                                                       |
+| `palette.json`    | `palette` | Raw ramps, `palette.<ramp>.<step>` with hex values. 17 ramps × 50–900.                                                                       |
 | `semantic.json`   | `color`   | Semantic colours. `$value` holds both schemes: `{ "light": "{palette.indigo.600}", "dark": "{palette.indigo.400}" }`.                        |
 | `space.json`      | `space`   | 4px grid, `space.0` … `space.16`, in px.                                                                                                     |
 | `radius.json`     | `radius`  | `radius.xs` … `radius.full`, in px.                                                                                                          |
@@ -14,10 +14,12 @@ The files in `tokens/` use the [W3C Design Tokens (DTCG)](https://www.designtoke
 |                   | `fontSet` | Geist and Katagami. Each role overrides `font.<role>`; `$extensions.bedrock.native` is the family name for apps.                             |
 | `typography.json` | `type`    | Type styles. `fontFamily` must reference a role (`{font.sans}`); `$extensions.bedrock.dynamicType` is the SwiftUI text style it scales with. |
 
+`semantic.json` tokens may set `$extensions.bedrock.watchOS` to a hex value for Apple Watch, which is always dark (`bg` is `#000000` there). Without one, the watch uses the `dark` value. Only the Swift output reads it.
+
 Two things go beyond plain DTCG, on purpose:
 
 - **Light and dark in one token.** Keeping both values side by side makes it hard to forget one. The DTCG export (`dist/tokens.dtcg.json`) splits them into `color.light.*` and `color.dark.*` for tools that expect plain DTCG.
-- **`$extensions.bedrock`** carries platform hints (`native`, `dynamicType`).
+- **`$extensions.bedrock`** carries platform hints (`native`, `dynamicType`, `watchOS`).
 
 Semantic colours should point at palette swatches. A literal hex (like `on-primary`'s `#ffffff`) works but stays a literal on every platform.
 

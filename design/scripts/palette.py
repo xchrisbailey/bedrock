@@ -7,7 +7,7 @@ indigo, crimson and coral, so a teal-600 sits at the same visual weight as
 indigo-600.
 
 To add or tune a hue, edit EXTENDED, then run `npm run palette && npm run build`.
-Open hue gaps: about 160 (green-cyan) and 100 (citron).
+Open hue gap: about 160 (green-cyan).
 """
 
 import json
@@ -33,6 +33,7 @@ EXTENDED = {
     "teal": (195, 0.095, 600, "Blue-green between sage and sky."),
     "moss": (118, 0.085, 600, "Olive green, warmer than sage."),
     "clay": (50, 0.085, 600, "Earthy brown between coral and amber."),
+    "gold": (90, 0.165, 400, "Yellow gold, cooler than amber. Rewards: records, milestones."),
 }
 
 

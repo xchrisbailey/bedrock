@@ -30,6 +30,8 @@ export interface SemanticColor {
   name: string;
   description: string;
   value: Record<ColorScheme, ColorValue>;
+  /** Apple Watch's value, from `$extensions.bedrock.watchOS`. The watch is always dark, so without one it uses `dark`. */
+  watchOS?: ColorValue;
 }
 
 export interface Dimension {
@@ -146,10 +148,14 @@ const description = (token: TransformedToken): string => {
   return typeof text === 'string' ? text : '';
 };
 
-const extension = (token: TransformedToken, key: string): string => {
+const optionalExtension = (token: TransformedToken, key: string): Json | undefined => {
   const extensions = toJson(token.$extensions ?? null);
   const bedrock = isObject(extensions) ? extensions.bedrock : undefined;
-  const value = isObject(bedrock) ? bedrock[key] : undefined;
+  return isObject(bedrock) ? bedrock[key] : undefined;
+};
+
+const extension = (token: TransformedToken, key: string): string => {
+  const value = optionalExtension(token, key);
   return typeof value === 'string' ? value : fail(token, `missing $extensions.bedrock.${key}`);
 };
 
@@ -178,14 +184,19 @@ export const buildModel = (dictionary: Dictionary): Model => {
         if (!isObject(value) || !isObject(original)) {
           return fail(token, 'semantic colours need { "light": …, "dark": … }');
         }
-        model.colors.push({
+        const color: SemanticColor = {
           name: rest.join('-'),
           description: description(token),
           value: {
             light: toColor(token, value.light, original.light),
             dark: toColor(token, value.dark, original.dark),
           },
-        });
+        };
+        const watchOS = optionalExtension(token, 'watchOS');
+        if (watchOS !== undefined) {
+          color.watchOS = toColor(token, watchOS, watchOS);
+        }
+        model.colors.push(color);
         break;
       }
       case 'space':

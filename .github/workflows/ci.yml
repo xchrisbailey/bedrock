@@ -32,3 +32,5 @@ jobs:
         run: swift build
       - name: Build for iOS
         run: xcodebuild build -scheme Bedrock -destination 'generic/platform=iOS' -quiet
+      - name: Build for watchOS
+        run: xcodebuild build -scheme Bedrock -destination 'generic/platform=watchOS' -quiet

@@ -52,14 +52,38 @@ struct BedrockTypeModifier: ViewModifier {
         _lineHeight = ScaledMetric(wrappedValue: style.lineHeight, relativeTo: style.textStyle)
     }
 
+    @ViewBuilder
     func body(content: Content) -> some View {
         let family = fontSet.family(for: style.role)
+        #if os(watchOS)
+        // The token sizes are tuned for phones and Macs. On the watch, a role without a family
+        // takes the system's own size for the style's text style, so words match watchOS.
+        if family == nil {
+            content.font(systemTextStyleFont).tracking(style.tracking)
+        } else {
+            styled(content, family: family)
+        }
+        #else
+        styled(content, family: family)
+        #endif
+    }
+
+    private func styled(_ content: Content, family: String?) -> some View {
         content
             .font(font(family: family))
             .tracking(style.tracking)
             // SwiftUI has no line-height modifier; add the gap between the font's
             // natural line height and the token's.
             .lineSpacing(max(0, lineHeight - naturalLineHeight(family: family)))
+    }
+
+    private var systemTextStyleFont: Font {
+        let design: Font.Design = switch style.role {
+        case .sans: .default
+        case .mono: .monospaced
+        case .serif: .serif
+        }
+        return .system(style.textStyle, design: design, weight: weight)
     }
 
     // A custom family doesn't follow Bold Text on its own, so the step up is made here.

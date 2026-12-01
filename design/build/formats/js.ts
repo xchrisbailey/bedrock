@@ -53,7 +53,8 @@ const tokens = (model: Model) => {
       ]),
     ),
   };
-  return { palette, themes, cssVars, space, radius, type, fonts } satisfies Record<string, Json>;
+  // `color` is the semantic half of cssVars: theme-switching colours for web styles with no re-render.
+  return { palette, themes, color: cssVars.colors, cssVars, space, radius, type, fonts } satisfies Record<string, Json>;
 };
 
 const banner = `// ${header('Bedrock design tokens.')}\n`;
@@ -96,5 +97,10 @@ export const dts = (model: Model): string =>
     'export type RadiusToken = keyof typeof radius;',
     'export type TypeToken = keyof typeof type;',
     "export type FontSet = Exclude<keyof typeof fonts, 'system'>;",
+    'export type FontSetName = keyof typeof fonts;',
+    'export type Hue = Ramp;',
+    'export type Step = keyof (typeof palette)[Hue];',
+    'export type ThemeName = ColorScheme;',
+    'export type SemanticColor = ColorToken;',
     '',
   ].join('\n');

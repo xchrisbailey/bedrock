@@ -263,6 +263,40 @@ export declare const themes: {
   };
 };
 
+export declare const color: {
+  readonly bg: "var(--bedrock-bg)";
+  readonly bgSurface: "var(--bedrock-bg-surface)";
+  readonly bgSubtle: "var(--bedrock-bg-subtle)";
+  readonly bgMuted: "var(--bedrock-bg-muted)";
+  readonly border: "var(--bedrock-border)";
+  readonly borderStrong: "var(--bedrock-border-strong)";
+  readonly text: "var(--bedrock-text)";
+  readonly textMuted: "var(--bedrock-text-muted)";
+  readonly textSubtle: "var(--bedrock-text-subtle)";
+  readonly primary: "var(--bedrock-primary)";
+  readonly primaryHover: "var(--bedrock-primary-hover)";
+  readonly onPrimary: "var(--bedrock-on-primary)";
+  readonly primarySubtle: "var(--bedrock-primary-subtle)";
+  readonly primaryText: "var(--bedrock-primary-text)";
+  readonly accent: "var(--bedrock-accent)";
+  readonly onAccent: "var(--bedrock-on-accent)";
+  readonly accentSubtle: "var(--bedrock-accent-subtle)";
+  readonly accentText: "var(--bedrock-accent-text)";
+  readonly info: "var(--bedrock-info)";
+  readonly infoSubtle: "var(--bedrock-info-subtle)";
+  readonly infoText: "var(--bedrock-info-text)";
+  readonly success: "var(--bedrock-success)";
+  readonly successSubtle: "var(--bedrock-success-subtle)";
+  readonly successText: "var(--bedrock-success-text)";
+  readonly warning: "var(--bedrock-warning)";
+  readonly warningSubtle: "var(--bedrock-warning-subtle)";
+  readonly warningText: "var(--bedrock-warning-text)";
+  readonly danger: "var(--bedrock-danger)";
+  readonly onDanger: "var(--bedrock-on-danger)";
+  readonly dangerSubtle: "var(--bedrock-danger-subtle)";
+  readonly dangerText: "var(--bedrock-danger-text)";
+};
+
 export declare const cssVars: {
   readonly colors: {
     readonly bg: "var(--bedrock-bg)";
@@ -649,3 +683,8 @@ export type SpaceToken = keyof typeof space;
 export type RadiusToken = keyof typeof radius;
 export type TypeToken = keyof typeof type;
 export type FontSet = Exclude<keyof typeof fonts, 'system'>;
+export type FontSetName = keyof typeof fonts;
+export type Hue = Ramp;
+export type Step = keyof (typeof palette)[Hue];
+export type ThemeName = ColorScheme;
+export type SemanticColor = ColorToken;

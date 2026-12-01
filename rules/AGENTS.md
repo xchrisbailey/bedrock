@@ -1,4 +1,4 @@
-# Agent rules
+# Project rules (Bedrock)
 
 Chris's rules for coding agents (Claude Code, Codex, OpenCode) on every project. Part A applies to all projects; Part B is Bedrock's design system for anything with a UI.
 

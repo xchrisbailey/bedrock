@@ -23,12 +23,20 @@ Semantic colours should point at palette swatches. A literal hex (like `on-prima
 
 ## Adding a token
 
-- **Semantic colour:** add it to `semantic.json` with both schemes and a `$description` saying where it's used. It appears as `--bedrock-<name>`, `bg-<name>`/`text-<name>`, `themes.*.<camelName>`, `Colors.<camelName>` and `BedrockColors.<camelName>`. If it's a text or fill colour, add its pairs to `test/contrast.test.ts`.
+- **Semantic colour:** add it to `semantic.json` with both schemes and a `$description` saying where it's used. It appears as `--bedrock-<name>`, `bg-<name>`/`text-<name>`, `themes.*.<camelName>`, `Colors.<camelName>` and `BedrockColors.<camelName>`. If it's a text or fill colour, add its pairs to `contrast.json`.
 - **Ramp:** add `palette.<name>` with steps 50–900.
 - **Type style:** add it to `typography.json` with a `dynamicType`.
 - **Font set:** add `fontSet.<id>` with at least `sans`, `mono` and `serif`, each with a `native` name.
 
 Then run `npm run build` and `npm run check`.
+
+## Contrast
+
+`contrast.json` lists `[foreground, background, minimum]` pairs. The build checks each in light and dark and stops if one fails; `test/contrast.test.ts` checks the built themes the same way. `knownGaps` are pairs the rules promise but the tokens don't meet yet: they're reported, not enforced. When a gap is fixed, move it into `pairs`.
+
+## Palette generator
+
+`scripts/palette.py` (Python 3, no dependencies) regenerates the extended hues in `tokens/palette.json` from `(hue, peak chroma, base step, note)` on the source ramps' lightness curve. It leaves the 10 source ramps untouched. Run it with `npm run palette`.
 
 ## How the build works
 

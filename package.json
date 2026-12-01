@@ -20,6 +20,7 @@
   },
   "scripts": {
     "build": "node design/build/build.ts",
+    "palette": "python3 design/scripts/palette.py && oxfmt design/tokens/palette.json",
     "build:check": "npm run build && git diff --exit-code -- dist swift",
     "test": "node --test \"design/**/*.test.ts\"",
     "lint": "oxlint",

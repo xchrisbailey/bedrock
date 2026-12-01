@@ -216,7 +216,8 @@
 }
 
 :root,
-[data-color-scheme="light"] {
+[data-color-scheme="light"],
+[data-theme="light"] {
   color-scheme: light;
   --bedrock-bg: var(--bedrock-paper-50);
   --bedrock-bg-surface: var(--bedrock-graphite-50);
@@ -251,7 +252,8 @@
   --bedrock-danger-text: var(--bedrock-crimson-700);
 }
 
-[data-color-scheme="dark"] {
+[data-color-scheme="dark"],
+[data-theme="dark"] {
   color-scheme: dark;
   --bedrock-bg: var(--bedrock-graphite-900);
   --bedrock-bg-surface: var(--bedrock-paper-900);
@@ -287,7 +289,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-color-scheme="light"]) {
+  :root:not([data-color-scheme="light"]):not([data-theme="light"]) {
     color-scheme: dark;
     --bedrock-bg: var(--bedrock-graphite-900);
     --bedrock-bg-surface: var(--bedrock-paper-900);

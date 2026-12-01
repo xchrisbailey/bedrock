@@ -8,7 +8,8 @@ import AppKit
 
 public extension View {
     /// Applies a Bedrock type style: family from the current font set, size, weight,
-    /// tracking and line height, all scaled with Dynamic Type.
+    /// tracking and line height, all scaled with Dynamic Type. With Bold Text on, the
+    /// weight is one step heavier.
     func bedrockType(_ style: TypeStyle) -> some View {
         modifier(BedrockTypeModifier(style: style))
     }
@@ -18,6 +19,7 @@ struct BedrockTypeModifier: ViewModifier {
     let style: TypeStyle
 
     @Environment(\.bedrockFontSet) private var fontSet
+    @Environment(\.legibilityWeight) private var legibilityWeight
     @ScaledMetric private var size: CGFloat
     @ScaledMetric private var lineHeight: CGFloat
 
@@ -37,15 +39,20 @@ struct BedrockTypeModifier: ViewModifier {
             .lineSpacing(max(0, lineHeight - naturalLineHeight(family: family)))
     }
 
+    // A custom family doesn't follow Bold Text on its own, so the step up is made here.
+    private var weight: Font.Weight {
+        legibilityWeight == .bold ? style.weight.bolder : style.weight
+    }
+
     private func font(family: String?) -> Font {
         if let family {
             // Already scaled by @ScaledMetric, so the size stays fixed here.
-            return .custom(family, fixedSize: size).weight(style.weight)
+            return .custom(family, fixedSize: size).weight(weight)
         }
         switch style.role {
-        case .sans: return .system(size: size, weight: style.weight)
-        case .mono: return .system(size: size, weight: style.weight, design: .monospaced)
-        case .serif: return .system(size: size, weight: style.weight, design: .serif)
+        case .sans: return .system(size: size, weight: weight)
+        case .mono: return .system(size: size, weight: weight, design: .monospaced)
+        case .serif: return .system(size: size, weight: weight, design: .serif)
         }
     }
 
@@ -59,5 +66,21 @@ struct BedrockTypeModifier: ViewModifier {
         #else
         return size * 1.2
         #endif
+    }
+}
+
+extension Font.Weight {
+    /// One step heavier, for the Bold Text accessibility setting.
+    var bolder: Font.Weight {
+        switch self {
+        case .ultraLight: .thin
+        case .thin: .light
+        case .light: .regular
+        case .regular: .semibold
+        case .medium: .bold
+        case .semibold: .bold
+        case .bold: .heavy
+        default: .black
+        }
     }
 }

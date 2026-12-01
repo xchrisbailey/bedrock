@@ -340,9 +340,30 @@ public enum Palette {
     /// Clay 900. oklch(0.26 0.051 51).
     public static let clay900 = Color(bedrockHex: 0x371C0B)
 
+    /// Gold 50. oklch(0.97 0.011 90).
+    public static let gold50 = Color(bedrockHex: 0xF8F5ED)
+    /// Gold 100. oklch(0.94 0.028 91).
+    public static let gold100 = Color(bedrockHex: 0xF2EBD7)
+    /// Gold 200. oklch(0.88 0.058 91).
+    public static let gold200 = Color(bedrockHex: 0xE6D7AD)
+    /// Gold 300. oklch(0.80 0.099 90).
+    public static let gold300 = Color(bedrockHex: 0xD6BB71)
+    /// Gold 400 — base swatch (extended hue). oklch(0.71 0.135 90). Yellow gold, cooler than amber. Rewards: records, milestones.
+    public static let gold400 = Color(bedrockHex: 0xC29D24)
+    /// Gold 500. oklch(0.62 0.126 90).
+    public static let gold500 = Color(bedrockHex: 0xA48203)
+    /// Gold 600. oklch(0.53 0.107 90).
+    public static let gold600 = Color(bedrockHex: 0x846804)
+    /// Gold 700. oklch(0.44 0.090 89).
+    public static let gold700 = Color(bedrockHex: 0x664F00)
+    /// Gold 800. oklch(0.35 0.070 89).
+    public static let gold800 = Color(bedrockHex: 0x493802)
+    /// Gold 900. oklch(0.26 0.053 89).
+    public static let gold900 = Color(bedrockHex: 0x2E2200)
+
     /// The ramps, for iterating or picking one by name: `Palette.ramp(.teal)[600]`.
     public enum Hue: String, CaseIterable, Sendable {
-        case paper, stone, slate, graphite, indigo, sky, coral, amber, sage, crimson, rose, plum, violet, teal, moss, clay
+        case paper, stone, slate, graphite, indigo, sky, coral, amber, sage, crimson, rose, plum, violet, teal, moss, clay, gold
     }
 
     /// The steps every ramp has.
@@ -367,6 +388,7 @@ public enum Palette {
         case .teal: [50: teal50, 100: teal100, 200: teal200, 300: teal300, 400: teal400, 500: teal500, 600: teal600, 700: teal700, 800: teal800, 900: teal900]
         case .moss: [50: moss50, 100: moss100, 200: moss200, 300: moss300, 400: moss400, 500: moss500, 600: moss600, 700: moss700, 800: moss800, 900: moss900]
         case .clay: [50: clay50, 100: clay100, 200: clay200, 300: clay300, 400: clay400, 500: clay500, 600: clay600, 700: clay700, 800: clay800, 900: clay900]
+        case .gold: [50: gold50, 100: gold100, 200: gold200, 300: gold300, 400: gold400, 500: gold500, 600: gold600, 700: gold700, 800: gold800, 900: gold900]
         }
     }
 }

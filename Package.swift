@@ -5,7 +5,7 @@ import PackageDescription
 
 let package = Package(
     name: "Bedrock",
-    platforms: [.iOS(.v16), .macOS(.v13), .visionOS(.v1)],
+    platforms: [.iOS(.v16), .macOS(.v13), .watchOS(.v9), .visionOS(.v1)],
     products: [
         .library(name: "Bedrock", targets: ["Bedrock"]),
     ],

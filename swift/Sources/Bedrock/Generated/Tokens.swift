@@ -45,7 +45,9 @@ public enum Radius {
 }
 
 public extension TypeStyle {
-    /// Hero numbers, onboarding.
+    /// One glanceable number: a watch screen's main figure, a hero stat. At most one per screen.
+    static let hero = TypeStyle(name: "hero", role: .sans, size: 48, lineHeight: 52, weight: .bold, tracking: -1, textStyle: .largeTitle)
+    /// Large numbers and onboarding titles.
     static let display = TypeStyle(name: "display", role: .sans, size: 34, lineHeight: 40, weight: .bold, tracking: -0.5, textStyle: .largeTitle)
     /// Screen titles.
     static let title1 = TypeStyle(name: "title1", role: .sans, size: 28, lineHeight: 34, weight: .bold, tracking: -0.4, textStyle: .title)
@@ -63,7 +65,7 @@ public extension TypeStyle {
     static let code = TypeStyle(name: "code", role: .mono, size: 13, lineHeight: 20, weight: .regular, tracking: 0, textStyle: .body)
 
     /// Every type style, in scale order.
-    static let all: [TypeStyle] = [.display, .title1, .title2, .title3, .body, .callout, .caption, .code]
+    static let all: [TypeStyle] = [.hero, .display, .title1, .title2, .title3, .body, .callout, .caption, .code]
 }
 
 public extension FontSet {

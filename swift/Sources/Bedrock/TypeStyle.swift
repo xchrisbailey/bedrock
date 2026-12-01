@@ -22,3 +22,17 @@ public struct TypeStyle: Hashable, Sendable {
     /// The system text style this style scales with.
     public let textStyle: Font.TextStyle
 }
+
+public extension TypeStyle {
+    /// The same style in the font set's mono family, for figures that must line up:
+    /// timers, weights, counts, columns of numbers. Size, weight and Dynamic Type scaling
+    /// are unchanged.
+    ///
+    ///     Text(clock).bedrockType(.display.numeric)
+    var numeric: TypeStyle {
+        TypeStyle(
+            name: "\(name)-numeric", role: .mono, size: size, lineHeight: lineHeight,
+            weight: weight, tracking: 0, textStyle: textStyle
+        )
+    }
+}

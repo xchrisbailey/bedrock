@@ -72,12 +72,13 @@ export const swiftColors = (model: Model): string => `${banner}
 import SwiftUI
 
 /// Semantic colours. Each one resolves to its light or dark value from the current appearance.
+/// Apple Watch is always dark, and uses its own value where a token has one.
 public enum Colors {
 ${model.colors
-  .map(
-    (c) =>
-      `${doc(c.description)}    public static let ${camel(c.name)} = Color(light: ${colorValue(c.value.light)}, dark: ${colorValue(c.value.dark)})`,
-  )
+  .map((c) => {
+    const watchOS = c.watchOS ? `, watchOS: ${colorValue(c.watchOS)}` : '';
+    return `${doc(c.description)}    public static let ${camel(c.name)} = Color(light: ${colorValue(c.value.light)}, dark: ${colorValue(c.value.dark)}${watchOS})`;
+  })
   .join('\n')}
 }
 `;

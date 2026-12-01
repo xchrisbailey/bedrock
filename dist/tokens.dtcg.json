@@ -983,6 +983,58 @@
         "$value": "#371c0b",
         "$description": "Clay 900. oklch(0.26 0.051 51)."
       }
+    },
+    "gold": {
+      "50": {
+        "$type": "color",
+        "$value": "#f8f5ed",
+        "$description": "Gold 50. oklch(0.97 0.011 90)."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f2ebd7",
+        "$description": "Gold 100. oklch(0.94 0.028 91)."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e6d7ad",
+        "$description": "Gold 200. oklch(0.88 0.058 91)."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#d6bb71",
+        "$description": "Gold 300. oklch(0.80 0.099 90)."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#c29d24",
+        "$description": "Gold 400 — base swatch (extended hue). oklch(0.71 0.135 90). Yellow gold, cooler than amber. Rewards: records, milestones."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#a48203",
+        "$description": "Gold 500. oklch(0.62 0.126 90)."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#846804",
+        "$description": "Gold 600. oklch(0.53 0.107 90)."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#664f00",
+        "$description": "Gold 700. oklch(0.44 0.090 89)."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#493802",
+        "$description": "Gold 800. oklch(0.35 0.070 89)."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#2e2200",
+        "$description": "Gold 900. oklch(0.26 0.053 89)."
+      }
     }
   },
   "radius": {
@@ -1022,7 +1074,12 @@
       "bg": {
         "$type": "color",
         "$value": "{palette.paper.50}",
-        "$description": "App/page background (canvas)."
+        "$description": "App/page background (canvas). True black on Apple Watch.",
+        "$extensions": {
+          "bedrock": {
+            "watchOS": "#000000"
+          }
+        }
       },
       "bg-surface": {
         "$type": "color",
@@ -1109,6 +1166,26 @@
         "$value": "{palette.coral.700}",
         "$description": "Accent-tinted text."
       },
+      "reward": {
+        "$type": "color",
+        "$value": "{palette.gold.400}",
+        "$description": "Achievements: a personal record, a milestone. Fills and icons (use on-reward text on it). Not for text."
+      },
+      "on-reward": {
+        "$type": "color",
+        "$value": "{palette.graphite.900}",
+        "$description": "Text on reward fill."
+      },
+      "reward-subtle": {
+        "$type": "color",
+        "$value": "{palette.gold.100}",
+        "$description": "Tinted reward backgrounds."
+      },
+      "reward-text": {
+        "$type": "color",
+        "$value": "{palette.gold.700}",
+        "$description": "Reward-tinted text."
+      },
       "info": {
         "$type": "color",
         "$value": "{palette.sky.600}",
@@ -1179,7 +1256,12 @@
       "bg": {
         "$type": "color",
         "$value": "{palette.graphite.900}",
-        "$description": "App/page background (canvas)."
+        "$description": "App/page background (canvas). True black on Apple Watch.",
+        "$extensions": {
+          "bedrock": {
+            "watchOS": "#000000"
+          }
+        }
       },
       "bg-surface": {
         "$type": "color",
@@ -1265,6 +1347,26 @@
         "$type": "color",
         "$value": "{palette.coral.300}",
         "$description": "Accent-tinted text."
+      },
+      "reward": {
+        "$type": "color",
+        "$value": "{palette.gold.400}",
+        "$description": "Achievements: a personal record, a milestone. Fills and icons (use on-reward text on it). Not for text."
+      },
+      "on-reward": {
+        "$type": "color",
+        "$value": "{palette.graphite.900}",
+        "$description": "Text on reward fill."
+      },
+      "reward-subtle": {
+        "$type": "color",
+        "$value": "{palette.gold.900}",
+        "$description": "Tinted reward backgrounds."
+      },
+      "reward-text": {
+        "$type": "color",
+        "$value": "{palette.gold.300}",
+        "$description": "Reward-tinted text."
       },
       "info": {
         "$type": "color",
@@ -1391,6 +1493,22 @@
     }
   },
   "type": {
+    "hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontSize": "48px",
+        "lineHeight": "52px",
+        "fontWeight": 700,
+        "letterSpacing": "-1px"
+      },
+      "$description": "One glanceable number: a watch screen's main figure, a hero stat. At most one per screen.",
+      "$extensions": {
+        "bedrock": {
+          "dynamicType": "largeTitle"
+        }
+      }
+    },
     "display": {
       "$type": "typography",
       "$value": {
@@ -1400,7 +1518,7 @@
         "fontWeight": 700,
         "letterSpacing": "-0.5px"
       },
-      "$description": "Hero numbers, onboarding.",
+      "$description": "Large numbers and onboarding titles.",
       "$extensions": {
         "bedrock": {
           "dynamicType": "largeTitle"

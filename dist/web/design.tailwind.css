@@ -24,6 +24,10 @@
   --color-on-accent: var(--bedrock-on-accent);
   --color-accent-subtle: var(--bedrock-accent-subtle);
   --color-accent-text: var(--bedrock-accent-text);
+  --color-reward: var(--bedrock-reward);
+  --color-on-reward: var(--bedrock-on-reward);
+  --color-reward-subtle: var(--bedrock-reward-subtle);
+  --color-reward-text: var(--bedrock-reward-text);
   --color-info: var(--bedrock-info);
   --color-info-subtle: var(--bedrock-info-subtle);
   --color-info-text: var(--bedrock-info-text);
@@ -197,6 +201,16 @@
   --color-clay-700: var(--bedrock-clay-700);
   --color-clay-800: var(--bedrock-clay-800);
   --color-clay-900: var(--bedrock-clay-900);
+  --color-gold-50: var(--bedrock-gold-50);
+  --color-gold-100: var(--bedrock-gold-100);
+  --color-gold-200: var(--bedrock-gold-200);
+  --color-gold-300: var(--bedrock-gold-300);
+  --color-gold-400: var(--bedrock-gold-400);
+  --color-gold-500: var(--bedrock-gold-500);
+  --color-gold-600: var(--bedrock-gold-600);
+  --color-gold-700: var(--bedrock-gold-700);
+  --color-gold-800: var(--bedrock-gold-800);
+  --color-gold-900: var(--bedrock-gold-900);
 
   /* 4px grid: p-1 = 4px … p-16 = 64px. */
   --spacing: 0.25rem;
@@ -217,6 +231,10 @@
   --default-mono-font-family: var(--bedrock-font-mono);
 
   --text-*: initial;
+  --text-hero: var(--bedrock-type-hero-size);
+  --text-hero--line-height: var(--bedrock-type-hero-line-height);
+  --text-hero--letter-spacing: var(--bedrock-type-hero-tracking);
+  --text-hero--font-weight: var(--bedrock-type-hero-weight);
   --text-display: var(--bedrock-type-display-size);
   --text-display--line-height: var(--bedrock-type-display-line-height);
   --text-display--letter-spacing: var(--bedrock-type-display-tracking);

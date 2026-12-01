@@ -21,8 +21,12 @@ extension Color {
     }
 
     /// A colour that resolves to `light` or `dark` from the current appearance.
-    init(light: Color, dark: Color) {
-        #if canImport(UIKit)
+    ///
+    /// Apple Watch has no light appearance, so it always takes `watchOS`, or `dark` without one.
+    init(light: Color, dark: Color, watchOS: Color? = nil) {
+        #if os(watchOS)
+        self = watchOS ?? dark
+        #elseif canImport(UIKit)
         self.init(uiColor: UIColor { traits in
             traits.userInterfaceStyle == .dark ? UIColor(dark) : UIColor(light)
         })

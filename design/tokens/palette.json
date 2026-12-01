@@ -672,6 +672,48 @@
         "$value": "#371c0b",
         "$description": "Clay 900. oklch(0.26 0.051 51)."
       }
+    },
+    "gold": {
+      "50": {
+        "$value": "#f8f5ed",
+        "$description": "Gold 50. oklch(0.97 0.011 90)."
+      },
+      "100": {
+        "$value": "#f2ebd7",
+        "$description": "Gold 100. oklch(0.94 0.028 91)."
+      },
+      "200": {
+        "$value": "#e6d7ad",
+        "$description": "Gold 200. oklch(0.88 0.058 91)."
+      },
+      "300": {
+        "$value": "#d6bb71",
+        "$description": "Gold 300. oklch(0.80 0.099 90)."
+      },
+      "400": {
+        "$value": "#c29d24",
+        "$description": "Gold 400 — base swatch (extended hue). oklch(0.71 0.135 90). Yellow gold, cooler than amber. Rewards: records, milestones."
+      },
+      "500": {
+        "$value": "#a48203",
+        "$description": "Gold 500. oklch(0.62 0.126 90)."
+      },
+      "600": {
+        "$value": "#846804",
+        "$description": "Gold 600. oklch(0.53 0.107 90)."
+      },
+      "700": {
+        "$value": "#664f00",
+        "$description": "Gold 700. oklch(0.44 0.090 89)."
+      },
+      "800": {
+        "$value": "#493802",
+        "$description": "Gold 800. oklch(0.35 0.070 89)."
+      },
+      "900": {
+        "$value": "#2e2200",
+        "$description": "Gold 900. oklch(0.26 0.053 89)."
+      }
     }
   }
 }

@@ -192,6 +192,18 @@ export declare const palette: {
     readonly "800": "#54301b";
     readonly "900": "#371c0b";
   };
+  readonly gold: {
+    readonly "50": "#f8f5ed";
+    readonly "100": "#f2ebd7";
+    readonly "200": "#e6d7ad";
+    readonly "300": "#d6bb71";
+    readonly "400": "#c29d24";
+    readonly "500": "#a48203";
+    readonly "600": "#846804";
+    readonly "700": "#664f00";
+    readonly "800": "#493802";
+    readonly "900": "#2e2200";
+  };
 };
 
 export declare const themes: {
@@ -214,6 +226,10 @@ export declare const themes: {
     readonly onAccent: "#1f1e1c";
     readonly accentSubtle: "#ffe4dd";
     readonly accentText: "#8d2e1a";
+    readonly reward: "#c29d24";
+    readonly onReward: "#1f1e1c";
+    readonly rewardSubtle: "#f2ebd7";
+    readonly rewardText: "#664f00";
     readonly info: "#3171a1";
     readonly infoSubtle: "#dbeefd";
     readonly infoText: "#1e5880";
@@ -247,6 +263,10 @@ export declare const themes: {
     readonly onAccent: "#1f1e1c";
     readonly accentSubtle: "#460a00";
     readonly accentText: "#fea28b";
+    readonly reward: "#c29d24";
+    readonly onReward: "#1f1e1c";
+    readonly rewardSubtle: "#2e2200";
+    readonly rewardText: "#d6bb71";
     readonly info: "#6ba7d9";
     readonly infoSubtle: "#012640";
     readonly infoText: "#8ec4f2";
@@ -282,6 +302,10 @@ export declare const color: {
   readonly onAccent: "var(--bedrock-on-accent)";
   readonly accentSubtle: "var(--bedrock-accent-subtle)";
   readonly accentText: "var(--bedrock-accent-text)";
+  readonly reward: "var(--bedrock-reward)";
+  readonly onReward: "var(--bedrock-on-reward)";
+  readonly rewardSubtle: "var(--bedrock-reward-subtle)";
+  readonly rewardText: "var(--bedrock-reward-text)";
   readonly info: "var(--bedrock-info)";
   readonly infoSubtle: "var(--bedrock-info-subtle)";
   readonly infoText: "var(--bedrock-info-text)";
@@ -317,6 +341,10 @@ export declare const cssVars: {
     readonly onAccent: "var(--bedrock-on-accent)";
     readonly accentSubtle: "var(--bedrock-accent-subtle)";
     readonly accentText: "var(--bedrock-accent-text)";
+    readonly reward: "var(--bedrock-reward)";
+    readonly onReward: "var(--bedrock-on-reward)";
+    readonly rewardSubtle: "var(--bedrock-reward-subtle)";
+    readonly rewardText: "var(--bedrock-reward-text)";
     readonly info: "var(--bedrock-info)";
     readonly infoSubtle: "var(--bedrock-info-subtle)";
     readonly infoText: "var(--bedrock-info-text)";
@@ -524,6 +552,18 @@ export declare const cssVars: {
       readonly "800": "var(--bedrock-clay-800)";
       readonly "900": "var(--bedrock-clay-900)";
     };
+    readonly gold: {
+      readonly "50": "var(--bedrock-gold-50)";
+      readonly "100": "var(--bedrock-gold-100)";
+      readonly "200": "var(--bedrock-gold-200)";
+      readonly "300": "var(--bedrock-gold-300)";
+      readonly "400": "var(--bedrock-gold-400)";
+      readonly "500": "var(--bedrock-gold-500)";
+      readonly "600": "var(--bedrock-gold-600)";
+      readonly "700": "var(--bedrock-gold-700)";
+      readonly "800": "var(--bedrock-gold-800)";
+      readonly "900": "var(--bedrock-gold-900)";
+    };
   };
   readonly space: {
     readonly "0": "var(--bedrock-space-0)";
@@ -577,6 +617,13 @@ export declare const radius: {
 };
 
 export declare const type: {
+  readonly hero: {
+    readonly fontRole: "sans";
+    readonly fontSize: 48;
+    readonly lineHeight: 52;
+    readonly fontWeight: "700";
+    readonly letterSpacing: -1;
+  };
   readonly display: {
     readonly fontRole: "sans";
     readonly fontSize: 34;

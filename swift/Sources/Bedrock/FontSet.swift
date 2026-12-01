@@ -23,6 +23,12 @@ public struct FontSet: Hashable, Sendable {
     /// The platform font (SF Pro, SF Mono, New York). The default.
     public static let system = FontSet(id: "system")
 
+    /// This set's mono family with the system font for everything else. Apple Watch uses it,
+    /// so words stay in SF Compact while `.numeric` styles keep the set's figures.
+    public var monoOnly: FontSet {
+        FontSet(id: "\(id)-mono-only", mono: mono)
+    }
+
     /// The family to use for a role, or `nil` for the system font.
     public func family(for role: FontRole) -> String? {
         switch role {

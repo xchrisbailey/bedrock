@@ -191,6 +191,18 @@ export const palette = {
     "700": "#73462c",
     "800": "#54301b",
     "900": "#371c0b"
+  },
+  "gold": {
+    "50": "#f8f5ed",
+    "100": "#f2ebd7",
+    "200": "#e6d7ad",
+    "300": "#d6bb71",
+    "400": "#c29d24",
+    "500": "#a48203",
+    "600": "#846804",
+    "700": "#664f00",
+    "800": "#493802",
+    "900": "#2e2200"
   }
 };
 
@@ -214,6 +226,10 @@ export const themes = {
     "onAccent": "#1f1e1c",
     "accentSubtle": "#ffe4dd",
     "accentText": "#8d2e1a",
+    "reward": "#c29d24",
+    "onReward": "#1f1e1c",
+    "rewardSubtle": "#f2ebd7",
+    "rewardText": "#664f00",
     "info": "#3171a1",
     "infoSubtle": "#dbeefd",
     "infoText": "#1e5880",
@@ -247,6 +263,10 @@ export const themes = {
     "onAccent": "#1f1e1c",
     "accentSubtle": "#460a00",
     "accentText": "#fea28b",
+    "reward": "#c29d24",
+    "onReward": "#1f1e1c",
+    "rewardSubtle": "#2e2200",
+    "rewardText": "#d6bb71",
     "info": "#6ba7d9",
     "infoSubtle": "#012640",
     "infoText": "#8ec4f2",
@@ -282,6 +302,10 @@ export const color = {
   "onAccent": "var(--bedrock-on-accent)",
   "accentSubtle": "var(--bedrock-accent-subtle)",
   "accentText": "var(--bedrock-accent-text)",
+  "reward": "var(--bedrock-reward)",
+  "onReward": "var(--bedrock-on-reward)",
+  "rewardSubtle": "var(--bedrock-reward-subtle)",
+  "rewardText": "var(--bedrock-reward-text)",
   "info": "var(--bedrock-info)",
   "infoSubtle": "var(--bedrock-info-subtle)",
   "infoText": "var(--bedrock-info-text)",
@@ -317,6 +341,10 @@ export const cssVars = {
     "onAccent": "var(--bedrock-on-accent)",
     "accentSubtle": "var(--bedrock-accent-subtle)",
     "accentText": "var(--bedrock-accent-text)",
+    "reward": "var(--bedrock-reward)",
+    "onReward": "var(--bedrock-on-reward)",
+    "rewardSubtle": "var(--bedrock-reward-subtle)",
+    "rewardText": "var(--bedrock-reward-text)",
     "info": "var(--bedrock-info)",
     "infoSubtle": "var(--bedrock-info-subtle)",
     "infoText": "var(--bedrock-info-text)",
@@ -523,6 +551,18 @@ export const cssVars = {
       "700": "var(--bedrock-clay-700)",
       "800": "var(--bedrock-clay-800)",
       "900": "var(--bedrock-clay-900)"
+    },
+    "gold": {
+      "50": "var(--bedrock-gold-50)",
+      "100": "var(--bedrock-gold-100)",
+      "200": "var(--bedrock-gold-200)",
+      "300": "var(--bedrock-gold-300)",
+      "400": "var(--bedrock-gold-400)",
+      "500": "var(--bedrock-gold-500)",
+      "600": "var(--bedrock-gold-600)",
+      "700": "var(--bedrock-gold-700)",
+      "800": "var(--bedrock-gold-800)",
+      "900": "var(--bedrock-gold-900)"
     }
   },
   "space": {
@@ -577,6 +617,13 @@ export const radius = {
 };
 
 export const type = {
+  "hero": {
+    "fontRole": "sans",
+    "fontSize": 48,
+    "lineHeight": 52,
+    "fontWeight": "700",
+    "letterSpacing": -1
+  },
   "display": {
     "fontRole": "sans",
     "fontSize": 34,

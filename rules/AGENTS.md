@@ -214,7 +214,9 @@ Chris picks the font at project creation. It's either **Geist** (https://vercel.
 **Rat Stack exception:** Rat Stack's web app is Effect UI (`@effect/ui`) with its headless primitives (`@effect/ui-kit`), not React or Foldkit. There:
 
 - Use Effect UI and `@effect/ui-kit` instead of ui-sdk, and skip the Stack, wrapper and dark-mode sections below.
-- Import `bedrock/design.css`, then `bedrock/design.ratstack.css` (sets Rat Stack's own CSS variables from Bedrock's tokens), then `bedrock/design.tailwind.css` in place of Rat Stack's `@theme inline` block. Delete the hex values from Rat Stack's `rat.css` and move any remaining template classes to Bedrock's names (`text-muted-foreground` → `text-text-muted`). Don't add a second token layer.
+- Import `bedrock/design.css`, then `bedrock/design.ratstack.css` (sets Rat Stack's own CSS variables from Bedrock's tokens), then `bedrock/design.tailwind.css` in place of Rat Stack's `@theme inline` block. Delete the hex values and the hard-coded `html { font }` from Rat Stack's `rat.css` (it overrides `data-font`). Don't add a second token layer.
+- `design.tailwind.css` removes Rat Stack's utilities without warning. Rename them: colours to Bedrock names (`text-muted-foreground` → `text-text-muted`), `gap-tight` / `p-small` / `my-section` to the 4px grid (`gap-2`, `p-3`, `my-8`), and `font-reader` to `font-mono`.
+- Rat Stack's `--accent` is Bedrock's `primary`. Use `*-primary` utilities for the brand and focus rings; Bedrock's `*-accent` utilities are coral highlights.
 - Dark mode follows the OS setting. If the app needs a toggle, set `data-color-scheme` on `<html>` from a cookie on the server; never use Tailwind `dark:` for colours.
 - B1, B2 and B3 still apply.
 

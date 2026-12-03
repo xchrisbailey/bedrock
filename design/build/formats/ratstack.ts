@@ -18,7 +18,9 @@ const ratStackVariables = {
   accent: { color: 'primary' },
   'accent-text': { color: 'primary-text' },
   'on-accent': { color: 'on-primary' },
-  surface: { color: 'bg-subtle' },
+  // Rat Stack's code blocks sit on --surface and --code-highlight; bg-subtle and bg-muted
+  // fail AA against its code colours, bg-surface and primary-subtle pass in both schemes.
+  surface: { color: 'bg-surface' },
   rule: { color: 'border' },
   'rule-strong': { color: 'border-strong' },
   'text-muted': { color: 'text-muted' },
@@ -29,7 +31,7 @@ const ratStackVariables = {
   'code-keyword': { color: 'primary-text' },
   'code-literal': { color: 'text-muted' },
   'code-muted': { color: 'text-muted' },
-  'code-highlight': { color: 'bg-muted' },
+  'code-highlight': { color: 'primary-subtle' },
   'chart-marker': { color: 'border-strong' },
   // Rat Stack's 6px tight step is off Bedrock's 4px grid; it rounds up to 8px.
   'space-tight': { space: '2' },

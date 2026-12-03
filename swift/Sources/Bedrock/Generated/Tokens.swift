@@ -36,7 +36,7 @@ public enum Radius {
     public static let sm: CGFloat = 6
     /// Buttons, cards.
     public static let md: CGFloat = 10
-    /// Sheets, large cards.
+    /// Sheets, floating panels.
     public static let lg: CGFloat = 14
     /// Modals, hero panels.
     public static let xl: CGFloat = 20

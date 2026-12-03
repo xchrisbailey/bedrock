@@ -18,11 +18,13 @@
 
 ## B6. SwiftUI UI
 
-- Add the `Bedrock` Swift package from the repo URL (Package.swift is at its root) and `import Bedrock`. Use `Colors.*`, `Palette.*` (ramps only, per B1), `Space.*`, `Radius.*` and `.bedrockType(_:)`.
+- Add the `Bedrock` Swift package from the repo URL (Package.swift is at its root) and `import Bedrock`. Use `Colors.*`, `Palette.*` (ramps only, per B1; pair light/dark swatches with `Color.bedrockAdaptive(light:dark:)`), `Space.*`, `Radius.*` and `.bedrockType(_:)`.
 - **Native controls first**: `Button`, `Toggle`, `Picker`, `Menu`, `List`, `Form`, `NavigationStack` / `NavigationSplitView`, `.sheet`, `.inspector`, `.searchable`, `.toolbar`, `.contextMenu`. Theme them with Bedrock's tokens rather than rebuilding them.
+- **Adaptive tabs (iOS 27+):** to turn a `TabView` into a sidebar on wide iPhone layouts (including iPhone Duo's inner display), combine `.tabViewStyle(.sidebarAdaptable)` with `.defaultTabBarPlacement(.sidebar)`; `.sidebarAdaptable` alone does not convert tabs on iPhone. Gate with `if #available(iOS 27, *)` when targeting older OSes.
 - Set `.tint(Colors.primary)` once at the app root. Backgrounds use `Colors.bg`, and grouped content uses `Colors.bgSurface` with `.scrollContentBackground(.hidden)` where needed.
-- Button styles in content: `.borderedProminent` for the one primary action, `.bordered` or `.plain` for the rest, and `role: .destructive` for destructive actions. Write a custom `ButtonStyle` only to match a Bedrock design pattern, and put it in `DesignSystem/`. Floating buttons follow Liquid Glass below.
-- Text uses `.bedrockType(...)` plus `Colors.text` / `Colors.textMuted`. Never write `.font(.system(size:))` with a literal size; Dynamic Type has to work.
+- **Button emphasis in content:** use `.bordered` or `.plain` for secondary actions, and `role: .destructive` for destructive actions. For the one primary action — especially inside `Form` or `List`, where `.borderedProminent` renders white text over `.tint(Colors.primary)` (failing contrast in dark mode against `indigo400`) and adopts system row geometry — use a custom `ButtonStyle` in `DesignSystem/` that pairs `Colors.onPrimary` on `Colors.primary` (with `Colors.primaryHover` pressed) and `Radius.md`. Floating buttons follow Liquid Glass below.
+- **Typography & Bold Text:** text uses `.bedrockType(...)` plus `Colors.text` / `Colors.textMuted`. Never write `.font(.system(size:))` with a literal size or scatter ad-hoc `.fontWeight(.semibold)` / `.fontWeight(...)` modifiers: `.bedrockType(...)` owns each style's weight and automatically steps it up for Bold Text (`legibilityWeight == .bold`), whereas ad-hoc weights bypass `TypeStyle` and accessibility scaling. Where a view modifier cannot reach (such as `AttributedString` or chart labels), use `Font.bedrock(_:fontSet:bold:)` passing `legibilityWeight == .bold`.
+- **Empty states:** use `ContentUnavailableView` (and `ContentUnavailableView.search` inside `.searchable()`) styled with Bedrock tokens (`Colors.bg`, `Colors.accent` symbol tint per B3, `.bedrockType(...)` for text) instead of custom empty-state stacks or ad-hoc `.font(.largeTitle.weight(.light))`.
 - Floating chrome uses Liquid Glass (below). Content surfaces stay on Bedrock colours.
 - Build a custom component only when no native control fits. It must support Dynamic Type, VoiceOver labels and traits, Reduce Motion, and both appearances, with a `#Preview` for light and one for dark.
 - No hardcoded colours, magic-number paddings or corner radii outside `Space` / `Radius`.
@@ -34,7 +36,8 @@ Apps on iOS 26 / macOS 26 or later use Liquid Glass for every floating control l
 - **Where:** tab bars, toolbars and navigation bars, sidebars, floating buttons, toolbar search fields, and sheets at partial heights. Content (lists, cards, forms, reading text, photos) stays on Bedrock surfaces (`Colors.bg`, `Colors.bgSurface`) and scrolls under the glass.
 - **System first:** standard `TabView`, `NavigationStack` / `NavigationSplitView`, `.toolbar`, `.searchable` and `.sheet` are glass on their own. Don't cover them with `.toolbarBackground(...)`, an opaque `.background` or a `.presentationBackground` colour.
 - **Custom floating controls** use `.glassEffect()` (`.regular`, in a `Capsule` or `.rect(cornerRadius: Radius.lg)`). Group neighbouring glass controls in one `GlassEffectContainer` so they blend and morph together.
-- **Buttons on glass:** `.buttonStyle(.glass)`, and `.buttonStyle(.glassProminent)` for the one primary action, which picks up `.tint(Colors.primary)`. Buttons inside content keep `.borderedProminent` / `.bordered`.
+- **Floating control bars (iOS 26+ / macOS 26+):** attach custom floating Liquid Glass control bars with `.safeAreaBar(edge:)` instead of layering them in a `ZStack` or `.overlay` with guessed padding; it reserves space so content scrolls underneath with the system scroll-edge treatment. Fall back to `.safeAreaInset(edge:)` on earlier targets.
+- **Buttons on glass:** `.buttonStyle(.glass)`, and `.buttonStyle(.glassProminent)` for the one primary action, which picks up `.tint(Colors.primary)`. Buttons inside content keep the content button styles above.
 - **Tint sparingly:** only the primary action is tinted. Signal colours tint glass only to show state.
 - **Never fake it:** on iOS 26 / macOS 26, no `.blur`, materials or translucent Bedrock colours standing in for glass, and never glass on glass.
 - **Accessibility:** leave Reduce Transparency and Increase Contrast to the system. Check each glass screen with both on, in light and dark.
@@ -53,4 +56,6 @@ Apps on iOS 26 / macOS 26 or later use Liquid Glass for every floating control l
 ## Never (Swift)
 
 - Never write `.font(.system(size:))` with a literal size.
+- Never override `.bedrockType(...)` with ad-hoc `.fontWeight(...)`; let `TypeStyle` handle weight and Bold Text.
+- Never use `.borderedProminent` inside `Form` or `List` for a primary Bedrock action; pair `Colors.onPrimary` on `Colors.primary` with `Radius.md` in a custom `ButtonStyle`.
 - Never fake Liquid Glass with blur, materials or translucent colours, or hide system glass behind an opaque bar background (B6).

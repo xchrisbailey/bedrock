@@ -11,6 +11,7 @@
   "exports": {
     "./design.css": "./dist/web/design.css",
     "./design.tailwind.css": "./dist/web/design.tailwind.css",
+    "./design.ratstack.css": "./dist/web/design.ratstack.css",
     "./tokens": {
       "types": "./dist/web/tokens.d.ts",
       "default": "./dist/web/tokens.js"

@@ -93,7 +93,7 @@ In web work, a TanStack library is the default whenever one covers the need. Che
 - Follow the docs and agent skills that ship with the installed packages over memory, as in A1. Pin exact versions of libraries marked alpha or beta (Store, Pacer, Hotkeys, Devtools), and mention when you add one.
 - **Division of labour with ui-sdk:** ui-sdk owns component behaviour (focus, keyboard navigation inside a control, popups, selection). TanStack owns data, routing and app state. Hotkeys is for app-wide shortcuts, not keyboard handling inside a control. Use Virtual for virtualization unless a ui-sdk component needs it tied into its own focus and selection; in that case use ui-sdk's virtualizer and say why.
 - Never swap React for **Redact**, or adopt another alternative runtime, unasked.
-- **Rat Stack exception:** Foldkit, Effect and Rat Stack's contracts own routing, data and state. Use TanStack only for gaps its stack doesn't cover, such as Table, Virtual, Pacer or Charts, and never in a way that bypasses a contract.
+- **Rat Stack exception:** Effect UI, Effect and Rat Stack's contracts own routing, data and state. Use TanStack only for gaps its stack doesn't cover, such as Table, Virtual, Pacer or Charts, and never in a way that bypasses a contract.
 - Not covered by TanStack? Pick a small, well-maintained library, and ask Chris before adding anything sizeable.
 
 ## A5. JavaScript / TypeScript: Oxlint + Oxfmt
@@ -211,7 +211,14 @@ Chris picks the font at project creation. It's either **Geist** (https://vercel.
 
 ## B4. Web UI (React, Electron)
 
-**Rat Stack exception:** Rat Stack's web app is Foldkit with Effect UI headless primitives, not React. There, use Effect UI instead of ui-sdk and skip the React wrapper rules below. Keep Bedrock's look: set Rat Stack's existing CSS tokens to Bedrock's design values rather than adding a second token layer. All of B1, B2, B3 and the dark-mode rule still apply.
+**Rat Stack exception:** Rat Stack's web app is Effect UI (`@effect/ui`) with its headless primitives (`@effect/ui-kit`), not React or Foldkit. There:
+
+- Use Effect UI and `@effect/ui-kit` instead of ui-sdk, and skip the Stack, wrapper and dark-mode sections below.
+- Import `bedrock/design.css`, then `bedrock/design.ratstack.css` (sets Rat Stack's own CSS variables from Bedrock's tokens), then `bedrock/design.tailwind.css` in place of Rat Stack's `@theme inline` block. Delete the hex values and the hard-coded `html { font }` from Rat Stack's `rat.css` (it overrides `data-font`). Don't add a second token layer.
+- `design.tailwind.css` removes Rat Stack's utilities without warning. Rename them: colours to Bedrock names (`text-muted-foreground` → `text-text-muted`), `gap-tight` / `p-small` / `my-section` to the 4px grid (`gap-2`, `p-3`, `my-8`), and `font-reader` to `font-mono`.
+- Rat Stack's `--accent` is Bedrock's `primary`. Use `*-primary` utilities for the brand and focus rings; Bedrock's `*-accent` utilities are coral highlights.
+- Dark mode follows the OS setting. If the app needs a toggle, set `data-color-scheme` on `<html>` from a cookie on the server; never use Tailwind `dark:` for colours.
+- B1, B2 and B3 still apply.
 
 ### Stack
 

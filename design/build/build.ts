@@ -18,6 +18,7 @@ import { compose } from './formats/compose.ts';
 import { css } from './formats/css.ts';
 import { dtcg } from './formats/dtcg.ts';
 import { dts, js } from './formats/js.ts';
+import { ratstack } from './formats/ratstack.ts';
 import { swiftColors, swiftPalette, swiftTokens } from './formats/swift.ts';
 import { tailwind } from './formats/tailwind.ts';
 import { buildModel, describeFontSets, toJson } from './model.ts';
@@ -34,6 +35,7 @@ const model = (dictionary: Dictionary): Model => describeFontSets(buildModel(dic
 const outputs = {
   'dist/web/design.css': (d) => css(model(d)),
   'dist/web/design.tailwind.css': (d) => tailwind(model(d)),
+  'dist/web/design.ratstack.css': (d) => ratstack(model(d)),
   'dist/web/tokens.js': (d) => js(model(d)),
   'dist/web/tokens.d.ts': (d) => dts(model(d)),
   'dist/android/BedrockTokens.kt': (d) => compose(model(d)),

@@ -15,7 +15,7 @@ Set the project up from Bedrock:
 5. **SwiftUI projects.** Install the SwiftUI Pro skill (rules section A6). Add Bedrock as a Swift package dependency (the repo URL; `Package.swift` is at the root) and use the `Bedrock` library.
 6. **Web and Expo projects.** Install Emil Kowalski's skills (rules section A7). For designing websites, install Hallmark (rules section A8).
 7. **Design tokens for web and Expo.** Run `npm i github:xchrisbailey/bedrock` with the project's package manager.
-   - Web: import `bedrock/design.css` and `bedrock/design.tailwind.css`, then install ui-sdk (rules section B4). In Rat Stack, set its CSS tokens from Bedrock's design tokens instead.
+   - Web: import `bedrock/design.css` and `bedrock/design.tailwind.css`, then install ui-sdk (rules section B4). In Rat Stack, import `bedrock/design.css`, `bedrock/design.ratstack.css` and `bedrock/design.tailwind.css` instead, with no ui-sdk (rules section B4).
    - Expo: import from `bedrock/tokens` (rules section B5).
 8. **Font (new projects).** Ask Chris for Geist or Katagami, record it in `## Project`, and set it up (rules section B2).
 9. Do only the steps that apply. Report what you set up and anything that needs Chris, such as a blocked install.

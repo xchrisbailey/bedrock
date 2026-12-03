@@ -244,6 +244,8 @@ export declare const themes: {
     readonly onDanger: "#ffffff";
     readonly dangerSubtle: "#ffe4e1";
     readonly dangerText: "#912727";
+    readonly scrim: "#1f1e1ca6";
+    readonly onScrim: "#f8f7f3";
   };
   readonly dark: {
     readonly bg: "#1f1e1c";
@@ -282,6 +284,8 @@ export declare const themes: {
     readonly onDanger: "#4a0108";
     readonly dangerSubtle: "#4a0108";
     readonly dangerText: "#ffa199";
+    readonly scrim: "#1f1e1ca6";
+    readonly onScrim: "#f8f7f3";
   };
 };
 
@@ -322,6 +326,8 @@ export declare const color: {
   readonly onDanger: "var(--bedrock-on-danger)";
   readonly dangerSubtle: "var(--bedrock-danger-subtle)";
   readonly dangerText: "var(--bedrock-danger-text)";
+  readonly scrim: "var(--bedrock-scrim)";
+  readonly onScrim: "var(--bedrock-on-scrim)";
 };
 
 export declare const cssVars: {
@@ -362,6 +368,8 @@ export declare const cssVars: {
     readonly onDanger: "var(--bedrock-on-danger)";
     readonly dangerSubtle: "var(--bedrock-danger-subtle)";
     readonly dangerText: "var(--bedrock-danger-text)";
+    readonly scrim: "var(--bedrock-scrim)";
+    readonly onScrim: "var(--bedrock-on-scrim)";
   };
   readonly palette: {
     readonly paper: {

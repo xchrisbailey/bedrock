@@ -7,8 +7,13 @@ const doc = (text: string, indent = '    '): string => (text ? `${indent}/// ${t
 
 const hex = (value: string): string => `0x${value.slice(1).toUpperCase()}`;
 
-const colorValue = (v: ColorValue): string =>
-  v.ref ? `Palette.${v.ref.ramp}${v.ref.step}` : `Color(bedrockHex: ${hex(v.hex)})`;
+const colorValue = (v: ColorValue): string => {
+  const opacity = v.alpha === undefined ? '' : String(v.alpha);
+  if (v.ref) {
+    return `Palette.${v.ref.ramp}${v.ref.step}${opacity && `.opacity(${opacity})`}`;
+  }
+  return `Color(bedrockHex: ${hex(v.hex)}${opacity && `, opacity: ${opacity}`})`;
+};
 
 const weights = new Map([
   [100, '.ultraLight'],

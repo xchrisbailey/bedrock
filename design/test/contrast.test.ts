@@ -18,17 +18,18 @@ const spec = parseContrastSpec(
 
 const isColorToken = (name: string): name is ColorToken => name in themes.light;
 
-const ratio = (scheme: ColorScheme, { foreground, background }: ContrastPair): number => {
+const ratio = (scheme: ColorScheme, { foreground, background, backdrop }: ContrastPair): number => {
   const fg = camel(foreground);
   const bg = camel(background);
   assert.ok(isColorToken(fg) && isColorToken(bg), `unknown colour in ${foreground} on ${background}`);
-  return contrast(themes[scheme][fg], themes[scheme][bg]);
+  return contrast(themes[scheme][fg], themes[scheme][bg], backdrop);
 };
 
 for (const scheme of ['light', 'dark'] satisfies Array<ColorScheme>) {
   void describe(`${scheme} scheme`, () => {
     for (const pair of spec.pairs) {
-      void it(`${pair.foreground} on ${pair.background} ≥ ${pair.minimum}:1`, () => {
+      const over = pair.backdrop ? ` over ${pair.backdrop}` : '';
+      void it(`${pair.foreground} on ${pair.background}${over} ≥ ${pair.minimum}:1`, () => {
         const value = ratio(scheme, pair);
         assert.ok(value >= pair.minimum, `${value.toFixed(2)}:1`);
       });
@@ -41,3 +42,14 @@ for (const scheme of ['light', 'dark'] satisfies Array<ColorScheme>) {
     }
   });
 }
+
+void describe('translucent colours', () => {
+  void it('composites the background over its backdrop', () => {
+    // Half-opaque black over white is mid grey, so white on it matches white on #808080 (to within a channel step).
+    assert.ok(Math.abs(contrast('#ffffff', '#00000080', '#ffffff') - contrast('#ffffff', '#7f7f7f')) < 0.001);
+  });
+
+  void it('refuses a translucent background without a backdrop', () => {
+    assert.throws(() => contrast('#ffffff', '#00000080'), /needs a backdrop/);
+  });
+});

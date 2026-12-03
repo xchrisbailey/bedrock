@@ -243,7 +243,9 @@ export const themes = {
     "danger": "#c13b3a",
     "onDanger": "#ffffff",
     "dangerSubtle": "#ffe4e1",
-    "dangerText": "#912727"
+    "dangerText": "#912727",
+    "scrim": "#1f1e1ca6",
+    "onScrim": "#f8f7f3"
   },
   "dark": {
     "bg": "#1f1e1c",
@@ -281,7 +283,9 @@ export const themes = {
     "danger": "#f17870",
     "onDanger": "#4a0108",
     "dangerSubtle": "#4a0108",
-    "dangerText": "#ffa199"
+    "dangerText": "#ffa199",
+    "scrim": "#1f1e1ca6",
+    "onScrim": "#f8f7f3"
   }
 };
 
@@ -321,7 +325,9 @@ export const color = {
   "danger": "var(--bedrock-danger)",
   "onDanger": "var(--bedrock-on-danger)",
   "dangerSubtle": "var(--bedrock-danger-subtle)",
-  "dangerText": "var(--bedrock-danger-text)"
+  "dangerText": "var(--bedrock-danger-text)",
+  "scrim": "var(--bedrock-scrim)",
+  "onScrim": "var(--bedrock-on-scrim)"
 };
 
 export const cssVars = {
@@ -361,7 +367,9 @@ export const cssVars = {
     "danger": "var(--bedrock-danger)",
     "onDanger": "var(--bedrock-on-danger)",
     "dangerSubtle": "var(--bedrock-danger-subtle)",
-    "dangerText": "var(--bedrock-danger-text)"
+    "dangerText": "var(--bedrock-danger-text)",
+    "scrim": "var(--bedrock-scrim)",
+    "onScrim": "var(--bedrock-on-scrim)"
   },
   "palette": {
     "paper": {

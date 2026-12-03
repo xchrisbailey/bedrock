@@ -77,4 +77,8 @@ public enum Colors {
     public static let dangerSubtle = Color(light: Palette.crimson100, dark: Palette.crimson900)
     /// Error text.
     public static let dangerText = Color(light: Palette.crimson700, dark: Palette.crimson300)
+    /// Translucent plate over photos and media, behind a control drawn on it.
+    public static let scrim = Color(light: Palette.graphite900.opacity(0.65), dark: Palette.graphite900.opacity(0.65))
+    /// Text and icons on scrim.
+    public static let onScrim = Color(light: Palette.graphite50, dark: Palette.graphite50)
 }

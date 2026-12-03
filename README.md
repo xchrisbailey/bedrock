@@ -117,7 +117,7 @@ The 10 core ramps come from Volkan's "clean palette" post, sampled from the imag
 | crimson                                   | source   | danger  | 600     |
 | rose · plum · violet · teal · moss · clay | extended | —       | 500/600 |
 
-App code uses **semantic** tokens (`bg`, `text`, `primary`, `danger-text`…). Raw ramps are for charts, tags, avatars and illustration.
+App code uses **semantic** tokens (`bg`, `text`, `primary`, `danger-text`…; `scrim` with `on-scrim` for controls over photos). Raw ramps are for charts, tags, avatars and illustration.
 
 Two contrast fixes from the source: `text-muted` is slate-700 in light mode (slate-600 is 4.4:1 on paper), and the `info` fill is sky-600 in light mode (sky-500 is 2.9:1).
 
@@ -140,4 +140,4 @@ Requires Node 22.18+ (the build runs TypeScript directly). Install with `npm ci`
 - `npm run build:check`: rebuilds and fails if the committed outputs changed.
 - CI also builds the Swift package for macOS, iOS and watchOS, and compiles the Compose tokens with Gradle (`android/`).
 
-`design/contrast.json` lists every pair that must pass, with its minimum (4.5:1 for text, 3:1 for fills and control borders, 1.5:1 for the `accent`, `warning` and `reward` fills, which carry `on-*` text rather than standing alone), checked in both schemes by the build and the tests. Its optional `knownGaps` are pairs the rules promise but the tokens don't meet yet; they're printed as warnings and test TODOs. There are none right now. Text on `accent`, `warning` and `reward` fills uses their `on-*` tokens, which stay dark in both schemes.
+`design/contrast.json` lists every pair that must pass, with its minimum (4.5:1 for text, 3:1 for fills and control borders, 1.5:1 for the `accent`, `warning` and `reward` fills, which carry `on-*` text rather than standing alone; the translucent `scrim` is composited over both white and black), checked in both schemes by the build and the tests. Its optional `knownGaps` are pairs the rules promise but the tokens don't meet yet; they're printed as warnings and test TODOs. There are none right now. Text on `accent`, `warning` and `reward` fills uses their `on-*` tokens, which stay dark in both schemes.

@@ -1,15 +1,24 @@
-import { cssStack, header, rem } from '../model.ts';
-import type { ColorScheme, Model } from '../model.ts';
+import { cssStack, header, hexString, rem } from '../model.ts';
+import type { ColorScheme, ColorValue, Model } from '../model.ts';
 
 const block = (selector: string, lines: Array<string>): string =>
   `${selector} {\n${lines.map((line) => `  ${line}`).join('\n')}\n}`;
 
+const color = (value: ColorValue): string => {
+  const { ref, alpha } = value;
+  if (!ref) {
+    return hexString(value);
+  }
+  const swatch = `var(--bedrock-${ref.ramp}-${ref.step})`;
+  // color-mix keeps a translucent colour tied to its ramp variable.
+  return alpha === undefined
+    ? swatch
+    : `color-mix(in srgb, ${swatch} ${Number((alpha * 100).toFixed(4))}%, transparent)`;
+};
+
 const semantic = (model: Model, scheme: ColorScheme): Array<string> => [
   `color-scheme: ${scheme};`,
-  ...model.colors.map(({ name, value }) => {
-    const { ref, hex } = value[scheme];
-    return `--bedrock-${name}: ${ref ? `var(--bedrock-${ref.ramp}-${ref.step})` : hex};`;
-  }),
+  ...model.colors.map(({ name, value }) => `--bedrock-${name}: ${color(value[scheme])};`),
 ];
 
 /**

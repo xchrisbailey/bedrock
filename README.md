@@ -2,7 +2,7 @@
 
 Chris's foundation for every project: rules and workflow for coding agents, config templates, and the design system (quiet paper neutrals, one confident indigo, and a few warm signals). Every project points at this one repo.
 
-- **[`rules/AGENTS.md`](rules/AGENTS.md)**: the rules copied into each project. Part A (General): dependencies, Rat Stack or Vite+ for web, TanStack-first libraries, Oxlint + Oxfmt, the SwiftUI Pro skill, Emil Kowalski's skills, and what to verify before finishing. Part B (Design): tokens, fonts, look and feel, web UI with ui-sdk, and SwiftUI UI.
+- **[`rules/`](rules)**: the rules for coding agents. [`AGENTS.md`](rules/AGENTS.md) is the core every project gets: dependencies, the workflow, what to verify before finishing, and Bedrock's tokens, fonts and look. The platform files add only what applies: [`swift.md`](rules/swift.md) (SwiftUI Pro, native controls, Liquid Glass, watchOS), [`web.md`](rules/web.md) (Rat Stack or Vite+, TanStack, Hallmark, ui-sdk), [`expo.md`](rules/expo.md), and [`js.md`](rules/js.md) (Oxlint + Oxfmt, Emil Kowalski's skills).
 - **`design/`**: the design tokens and the build that generates code for each platform.
 - **`templates/`**: config files projects copy in, such as `oxlint.config.ts` and `.oxfmtrc.json`.
 
@@ -12,7 +12,7 @@ In any project, tell the agent:
 
 > Set this project up from github.com/xchrisbailey/bedrock: follow the "pointed here from another project" steps in its AGENTS.md.
 
-The agent copies the rules in as the project's `AGENTS.md` (with `@AGENTS.md` in `CLAUDE.md`), then does the setup that applies. Project-specific rules go in the `## Project` section at the bottom of that file, which is kept when the rules are updated. [`AGENTS.md`](AGENTS.md) is also the guide for agents changing Bedrock itself.
+The agent builds the project's `AGENTS.md` from the core rules plus the platform files that apply (with `@AGENTS.md` in `CLAUDE.md`), then does the setup that applies. Project-specific rules go in the `## Project` section at the bottom of that file, which is kept when the rules are updated. [`AGENTS.md`](AGENTS.md) is also the guide for agents changing Bedrock itself.
 
 ## Design tokens
 
@@ -35,7 +35,7 @@ swift/Sources/Bedrock/
   Generated/       Generated: Palette, Colors, Space, Radius, type styles
   *.swift          Hand-written SwiftUI helpers (.bedrockType, .bedrockFontSet)
 Package.swift      Swift package "Bedrock"
-rules/AGENTS.md    Agent rules for every project
+rules/            Agent rules: AGENTS.md (core) plus swift.md, web.md, expo.md, js.md
 templates/         Lint and format config to copy into projects
 ```
 

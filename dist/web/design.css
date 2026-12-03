@@ -269,6 +269,8 @@
   --bedrock-on-danger: #ffffff;
   --bedrock-danger-subtle: var(--bedrock-crimson-100);
   --bedrock-danger-text: var(--bedrock-crimson-700);
+  --bedrock-scrim: color-mix(in srgb, var(--bedrock-graphite-900) 65%, transparent);
+  --bedrock-on-scrim: var(--bedrock-graphite-50);
 }
 
 [data-color-scheme="dark"],
@@ -310,6 +312,8 @@
   --bedrock-on-danger: var(--bedrock-crimson-900);
   --bedrock-danger-subtle: var(--bedrock-crimson-900);
   --bedrock-danger-text: var(--bedrock-crimson-300);
+  --bedrock-scrim: color-mix(in srgb, var(--bedrock-graphite-900) 65%, transparent);
+  --bedrock-on-scrim: var(--bedrock-graphite-50);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -351,6 +355,8 @@
     --bedrock-on-danger: var(--bedrock-crimson-900);
     --bedrock-danger-subtle: var(--bedrock-crimson-900);
     --bedrock-danger-text: var(--bedrock-crimson-300);
+    --bedrock-scrim: color-mix(in srgb, var(--bedrock-graphite-900) 65%, transparent);
+    --bedrock-on-scrim: var(--bedrock-graphite-50);
   }
 }
 

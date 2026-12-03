@@ -1,4 +1,4 @@
-import { camel, colorSchemes, cssStack, header } from '../model.ts';
+import { camel, colorSchemes, cssStack, header, hexString } from '../model.ts';
 import type { Model } from '../model.ts';
 
 type Json = string | number | boolean | null | Array<Json> | { [key: string]: Json };
@@ -11,7 +11,7 @@ const tokens = (model: Model) => {
   const themes = Object.fromEntries(
     colorSchemes.map((scheme) => [
       scheme,
-      Object.fromEntries(model.colors.map((c) => [camel(c.name), c.value[scheme].hex])),
+      Object.fromEntries(model.colors.map((c) => [camel(c.name), hexString(c.value[scheme])])),
     ]),
   );
   const cssVars = {

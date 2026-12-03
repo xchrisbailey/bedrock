@@ -273,6 +273,10 @@ data class BedrockColors(
     val dangerSubtle: Color,
     /** Error text. */
     val dangerText: Color,
+    /** Translucent plate over photos and media, behind a control drawn on it. */
+    val scrim: Color,
+    /** Text and icons on scrim. */
+    val onScrim: Color,
 )
 
 val BedrockLightColors = BedrockColors(
@@ -312,6 +316,8 @@ val BedrockLightColors = BedrockColors(
     onDanger = Color(0xFFFFFFFF),
     dangerSubtle = BedrockPalette.Crimson100,
     dangerText = BedrockPalette.Crimson700,
+    scrim = BedrockPalette.Graphite900.copy(alpha = 0.65f),
+    onScrim = BedrockPalette.Graphite50,
 )
 
 val BedrockDarkColors = BedrockColors(
@@ -351,6 +357,8 @@ val BedrockDarkColors = BedrockColors(
     onDanger = BedrockPalette.Crimson900,
     dangerSubtle = BedrockPalette.Crimson900,
     dangerText = BedrockPalette.Crimson300,
+    scrim = BedrockPalette.Graphite900.copy(alpha = 0.65f),
+    onScrim = BedrockPalette.Graphite50,
 )
 
 /** Spacing on a 4dp grid. */

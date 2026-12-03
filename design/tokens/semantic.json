@@ -257,6 +257,25 @@
         "dark": "{palette.crimson.300}"
       },
       "$description": "Error text."
+    },
+    "scrim": {
+      "$value": {
+        "light": "{palette.graphite.900}",
+        "dark": "{palette.graphite.900}"
+      },
+      "$description": "Translucent plate over photos and media, behind a control drawn on it.",
+      "$extensions": {
+        "bedrock": {
+          "alpha": 0.65
+        }
+      }
+    },
+    "on-scrim": {
+      "$value": {
+        "light": "{palette.graphite.50}",
+        "dark": "{palette.graphite.50}"
+      },
+      "$description": "Text and icons on scrim."
     }
   }
 }

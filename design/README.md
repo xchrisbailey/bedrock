@@ -19,7 +19,9 @@ The files in `tokens/` use the [W3C Design Tokens (DTCG)](https://www.designtoke
 Two things go beyond plain DTCG, on purpose:
 
 - **Light and dark in one token.** Keeping both values side by side makes it hard to forget one. The DTCG export (`dist/tokens.dtcg.json`) splits them into `color.light.*` and `color.dark.*` for tools that expect plain DTCG.
-- **`$extensions.bedrock`** carries platform hints (`native`, `dynamicType`, `watchOS`).
+- **`$extensions.bedrock`** carries opacity (`alpha`) and platform hints (`native`, `dynamicType`, `watchOS`).
+
+A translucent semantic colour (`scrim`) keeps its alias in `$value` and sets `$extensions.bedrock.alpha`, between 0 and 1, which applies to every scheme and to `watchOS`. Each output bakes it in: CSS `color-mix`, SwiftUI `.opacity`, Compose `copy(alpha = …)`, and `#rrggbbaa` in JS and the DTCG export, which keeps the alias in `$extensions.bedrock.alias`.
 
 Semantic colours should point at palette swatches. A literal hex (like `on-primary`'s `#ffffff`) works but stays a literal on every platform.
 
@@ -34,7 +36,7 @@ Then run `npm run build` and `npm run check`.
 
 ## Contrast
 
-`contrast.json` lists `[foreground, background, minimum]` pairs. The build checks each in light and dark and stops if one fails; `test/contrast.test.ts` checks the built themes the same way. `knownGaps` are pairs the rules promise but the tokens don't meet yet: they're reported, not enforced. When a gap is fixed, move it into `pairs`.
+`contrast.json` lists `[foreground, background, minimum]` pairs. The build checks each in light and dark and stops if one fails; `test/contrast.test.ts` checks the built themes the same way. A translucent background takes a fourth value, the opaque `#rrggbb` backdrop it is composited over, and fails without one. `on-scrim` is checked over both white and black, the extremes of a photo. `knownGaps` are pairs the rules promise but the tokens don't meet yet: they're reported, not enforced. When a gap is fixed, move it into `pairs`.
 
 ## Palette generator
 

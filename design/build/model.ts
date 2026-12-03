@@ -13,6 +13,8 @@ export interface ColorValue {
   hex: string;
   /** The palette swatch this value points at, when it is a reference. */
   ref?: { ramp: string; step: string };
+  /** Opacity between 0 and 1, from `$extensions.bedrock.alpha`. Absent when opaque. */
+  alpha?: number;
 }
 
 export interface Swatch {
@@ -115,8 +117,22 @@ const toHex = (token: TransformedToken, value: Json | undefined): string => {
   return hexPattern.test(hex) ? hex : fail(token, `expected #rrggbb, got ${value}`);
 };
 
-const toColor = (token: TransformedToken, value: Json | undefined, original: Json | undefined): ColorValue => {
+/** Rejects an opacity that would silently produce an opaque or invisible colour. */
+const toAlpha = (token: TransformedToken, value: Json): number =>
+  typeof value === 'number' && value > 0 && value < 1
+    ? value
+    : fail(token, `$extensions.bedrock.alpha must be a number between 0 and 1, got ${JSON.stringify(value)}`);
+
+const toColor = (
+  token: TransformedToken,
+  value: Json | undefined,
+  original: Json | undefined,
+  alpha: number | undefined,
+): ColorValue => {
   const color: ColorValue = { hex: toHex(token, value) };
+  if (alpha !== undefined) {
+    color.alpha = alpha;
+  }
   const match = typeof original === 'string' ? /^\{palette\.([a-z]+)\.(\d+)\}$/.exec(original) : null;
   if (match?.[1] && match[2]) {
     color.ref = { ramp: match[1], step: match[2] };
@@ -184,17 +200,20 @@ export const buildModel = (dictionary: Dictionary): Model => {
         if (!isObject(value) || !isObject(original)) {
           return fail(token, 'semantic colours need { "light": …, "dark": … }');
         }
+        // One opacity covers every scheme: the alias stays in `$value`, so the colour still follows its ramp.
+        const opacity = optionalExtension(token, 'alpha');
+        const alpha = opacity === undefined ? undefined : toAlpha(token, opacity);
         const color: SemanticColor = {
           name: rest.join('-'),
           description: description(token),
           value: {
-            light: toColor(token, value.light, original.light),
-            dark: toColor(token, value.dark, original.dark),
+            light: toColor(token, value.light, original.light, alpha),
+            dark: toColor(token, value.dark, original.dark, alpha),
           },
         };
         const watchOS = optionalExtension(token, 'watchOS');
         if (watchOS !== undefined) {
-          color.watchOS = toColor(token, watchOS, watchOS);
+          color.watchOS = toColor(token, watchOS, watchOS, alpha);
         }
         model.colors.push(color);
         break;
@@ -265,6 +284,14 @@ export const describeFontSets = (model: Model, source: Json): Model => {
 };
 
 // Naming helpers shared by formats.
+
+/** `#rrggbb`, or `#rrggbbaa` for a translucent colour. */
+export const hexString = ({ hex, alpha }: ColorValue): string =>
+  alpha === undefined
+    ? hex
+    : `${hex}${Math.round(alpha * 255)
+        .toString(16)
+        .padStart(2, '0')}`;
 
 /** `bg-surface` → `bgSurface`, `title1` → `title1`. */
 export const camel = (name: string): string => name.replaceAll(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());

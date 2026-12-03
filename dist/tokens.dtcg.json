@@ -1255,6 +1255,22 @@
         "$type": "color",
         "$value": "{palette.crimson.700}",
         "$description": "Error text."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#1f1e1ca6",
+        "$description": "Translucent plate over photos and media, behind a control drawn on it.",
+        "$extensions": {
+          "bedrock": {
+            "alias": "{palette.graphite.900}",
+            "alpha": 0.65
+          }
+        }
+      },
+      "on-scrim": {
+        "$type": "color",
+        "$value": "{palette.graphite.50}",
+        "$description": "Text and icons on scrim."
       }
     },
     "dark": {
@@ -1442,6 +1458,22 @@
         "$type": "color",
         "$value": "{palette.crimson.300}",
         "$description": "Error text."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "#1f1e1ca6",
+        "$description": "Translucent plate over photos and media, behind a control drawn on it.",
+        "$extensions": {
+          "bedrock": {
+            "alias": "{palette.graphite.900}",
+            "alpha": 0.65
+          }
+        }
+      },
+      "on-scrim": {
+        "$type": "color",
+        "$value": "{palette.graphite.50}",
+        "$description": "Text and icons on scrim."
       }
     }
   },

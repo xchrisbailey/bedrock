@@ -6,7 +6,10 @@ const kdoc = (text: string, indent = '    '): string =>
 
 const argb = (hex: string): string => `Color(0xFF${hex.slice(1).toUpperCase()})`;
 
-const colorRef = (v: ColorValue): string => (v.ref ? `BedrockPalette.${pascal(v.ref.ramp)}${v.ref.step}` : argb(v.hex));
+const colorRef = (v: ColorValue): string => {
+  const base = v.ref ? `BedrockPalette.${pascal(v.ref.ramp)}${v.ref.step}` : argb(v.hex);
+  return v.alpha === undefined ? base : `${base}.copy(alpha = ${v.alpha}f)`;
+};
 
 const sp = (value: number): string => (value < 0 ? `(${value}).sp` : `${value}.sp`);
 

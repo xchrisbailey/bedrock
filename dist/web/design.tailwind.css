@@ -42,6 +42,8 @@
   --color-on-danger: var(--bedrock-on-danger);
   --color-danger-subtle: var(--bedrock-danger-subtle);
   --color-danger-text: var(--bedrock-danger-text);
+  --color-scrim: var(--bedrock-scrim);
+  --color-on-scrim: var(--bedrock-on-scrim);
   --color-paper-50: var(--bedrock-paper-50);
   --color-paper-100: var(--bedrock-paper-100);
   --color-paper-200: var(--bedrock-paper-200);

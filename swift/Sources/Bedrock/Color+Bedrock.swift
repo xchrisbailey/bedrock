@@ -38,4 +38,13 @@ extension Color {
         self = light
         #endif
     }
+
+    /// A colour that resolves `light` or `dark` from the current appearance.
+    ///
+    /// Use this when pairing `Palette.*` ramps for tags, avatars, charts or illustration
+    /// across light and dark mode (per B1). Standard UI should use `Colors.*` instead.
+    /// Apple Watch has no light appearance, so it takes `watchOS`, or `dark` without one.
+    public static func bedrockAdaptive(light: Color, dark: Color, watchOS: Color? = nil) -> Color {
+        Color(light: light, dark: dark, watchOS: watchOS)
+    }
 }

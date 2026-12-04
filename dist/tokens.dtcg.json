@@ -1056,7 +1056,7 @@
     "lg": {
       "$type": "dimension",
       "$value": "14px",
-      "$description": "Sheets, large cards."
+      "$description": "Sheets, floating panels."
     },
     "xl": {
       "$type": "dimension",

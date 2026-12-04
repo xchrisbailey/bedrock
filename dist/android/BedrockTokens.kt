@@ -395,7 +395,7 @@ object BedrockRadius {
     val Sm = 6.dp
     /** Buttons, cards. */
     val Md = 10.dp
-    /** Sheets, large cards. */
+    /** Sheets, floating panels. */
     val Lg = 14.dp
     /** Modals, hero panels. */
     val Xl = 20.dp

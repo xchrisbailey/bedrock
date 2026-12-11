@@ -1,40 +1,21 @@
-# Platform: Web
+# Stack: Vite+ Web
 
-## A3. Web projects: choose the stack
+## Toolchain: Vite+, Oxlint, Oxfmt
 
-Every new web project starts from **Rat Stack** (https://ratstack.sh) or **Vite+** (https://viteplus.dev). Pick the one that fits, say which and why in one or two sentences, and ask Chris before scaffolding if it isn't clear. An existing project keeps its stack; don't migrate it unasked.
+- Use `vp` for the lifecycle: `vp install`, `vp dev`, `vp check` (format, lint, type checks), `vp test` (Vitest) and `vp build`. (Scaffold with `vp create` or `npm create vite-plus@latest`; use `vp migrate` to convert an existing Vite project.)
+- Lint and format config live in `vite.config.ts`, not separate files: install `@cloudflare/oxlint-config` and copy `templates/vite-plus/vite.config.ts` (`@cloudflare/oxlint-config` in `lint`, `fmt: {}`, `typeAware: true` and `typeCheck: true` under `lint.options`). Per-path rules use `lint.overrides`; nested lint configs are ignored.
+- Project-specific lint settings go **after** `...cloudflare`. When adding to a preset field such as `overrides`, spread the preset's value first.
+- Don't add ESLint, Prettier, Biome or their plugins. If an existing project has them, migrate (`oxfmt --migrate prettier`) and remove them in a separate, clearly labelled change.
+- **Fix lint errors; don't silence them.** Don't loosen or turn off preset rules to make code pass. An `oxlint-disable` comment is allowed only for a single line, with the rule name and a reason (`// oxlint-disable-next-line no-console -- CLI entry point`). Allow `no-console` with a file override for real entry points only.
+- Don't hand-format code or argue with Oxfmt; run `vp fmt`. Keep formatting-only changes out of feature diffs unless the project was never formatted.
 
-| Choose **Rat Stack** when…                                                | Choose **Vite+** when…                                                                                                                                  |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| It's a full-stack product: backend logic, a database, auth, durable state | It's frontend-heavy, with light server needs at most (SSR, server functions, an API proxy via TanStack Start): SPA, dashboard, static or marketing site |
-| It's hosted on Cloudflare (Workers, Durable Objects, D1/Hyperdrive)       | It's an Electron renderer, browser extension or embedded web UI                                                                                         |
-| It needs the same capability exposed as HTTP, CLI, MCP and RPC            | It's a library or package (`vp pack`)                                                                                                                   |
-| Infrastructure should be code alongside the app (Alchemy)                 | The backend lives elsewhere: an existing API, a third-party service, or none                                                                            |
-| Effect, XState and a monorepo are acceptable overhead                     | It should be React + TanStack + ui-sdk + Bedrock design with minimal moving parts                                                                       |
+## Libraries: TanStack first
 
-If both fit, prefer **Vite+**: it's smaller, and you can move to Rat Stack later when a real backend appears.
-
-**Rat Stack setup**
-
-- Start from the template and follow its `AGENTS.md`. It's the repo law for architecture, commands and the check gate.
-- Run its keep-or-cut step to remove pieces the project doesn't need.
-- Replace its Project law and Architecture sections with this project's rules, and keep this file's Part A and Part B alongside them.
-- Rat Stack's toolchain wins inside a Rat Stack repo: pnpm, Turborepo, Oxlint with Ultracite and its anti-slop rules, Oxfmt, and effect-tsrs. Don't swap in the Cloudflare Oxlint preset or loosen its fence.
-- Its gate before claiming a change is ready: `pnpm turbo run check test build --summarize`.
-
-**Vite+ setup**
-
-- Scaffold with `vp create`, or `npm create vite-plus@latest` (or the pnpm/bun/yarn equivalent) when the global `vp` isn't installed. Use `vp migrate` to convert an existing Vite project.
-- Use `vp` for the lifecycle: `vp install`, `vp dev`, `vp check` (format, lint, type checks), `vp test` (Vitest) and `vp build`.
-- Lint and format config go in `vite.config.ts`, not separate files: copy `templates/vite-plus/vite.config.ts` (Cloudflare preset in `lint`, `fmt: {}`). Per-path rules use `lint.overrides`; nested lint configs are ignored.
-
-## A4. Web libraries: TanStack first
-
-In web work, a TanStack library is the default whenever one covers the need. Check https://tanstack.com/libraries before reaching for anything else, and use the React adapters.
+A TanStack library is the default whenever one covers the need. Check https://tanstack.com/libraries before reaching for anything else, and use the React adapters.
 
 | Need                                                | Use                                      | Instead of                                  |
 | --------------------------------------------------- | ---------------------------------------- | ------------------------------------------- |
-| App framework, SSR, server functions                | **Start** (on Vite+)                     | Next.js, Remix, React Router framework mode |
+| App framework, SSR, server functions                | **Start**                                | Next.js, Remix, React Router framework mode |
 | Routing, search params, loaders                     | **Router**                               | React Router, wouter                        |
 | Server state, fetching, caching, mutations          | **Query**                                | SWR, RTK Query, fetch in effects            |
 | Client-first reactive data synced with an API       | **DB**                                   | ad-hoc stores                               |
@@ -49,38 +30,36 @@ In web work, a TanStack library is the default whenever one covers the need. Che
 | Markdown / AI-stream documents, syntax highlighting | **Markdown**, **Highlight**              | remark/react-markdown, Shiki, Prism         |
 | Devtools                                            | **Devtools** (with each library's panel) | —                                           |
 
-- Follow the docs and agent skills that ship with the installed packages over memory, as in A1. Pin exact versions of libraries marked alpha or beta (Store, Pacer, Hotkeys, Devtools), and mention when you add one.
+- Follow the docs and agent skills that ship with the installed packages (`node_modules/<pkg>/docs`, `llms.txt`) over memory. Pin exact versions of libraries marked alpha or beta (Store, Pacer, Hotkeys, Devtools), and mention when you add one.
 - **Division of labour with ui-sdk:** ui-sdk owns component behaviour (focus, keyboard navigation inside a control, popups, selection). TanStack owns data, routing and app state. Hotkeys is for app-wide shortcuts, not keyboard handling inside a control. Use Virtual for virtualization unless a ui-sdk component needs it tied into its own focus and selection; in that case use ui-sdk's virtualizer and say why.
 - Never swap React for **Redact**, or adopt another alternative runtime, unasked.
-- **Rat Stack exception:** Foldkit, Effect and Rat Stack's contracts own routing, data and state. Use TanStack only for gaps its stack doesn't cover, such as Table, Virtual, Pacer or Charts, and never in a way that bypasses a contract.
 - Not covered by TanStack? Pick a small, well-maintained library, and ask Chris before adding anything sizeable.
 
-## A8. Designing sites: Hallmark
+## Designing sites: Hallmark
 
 - Design websites and web pages with Hallmark (https://www.usehallmark.com/), an open-source design skill for coding agents. That covers new sites, landing and marketing pages, and redesigns of existing pages.
 - If it isn't installed, install it: `npx skills add nutlope/hallmark -g`. If `npx` is missing, stop and ask.
 - Build with `/hallmark <prompt>`; redesign with `/hallmark redesign <path>`. Give it real material (copy, numbers, screenshots, photos) rather than letting it invent placeholders.
 - **Precedence:**
   - Hallmark decides page design: layout, composition, hierarchy, imagery and copy structure.
-  - Bedrock's design tokens and Part B still decide colours, type, spacing and radius. Don't use Hallmark's themes; apply Bedrock's tokens to its layouts.
+  - Bedrock's design tokens and Design rules still decide colours, type, spacing and radius. Don't use Hallmark's themes; apply Bedrock's tokens to its layouts.
   - When Hallmark and Bedrock's design rules conflict, mention it in your summary.
 
 ## Fonts on the web
 
-|                           | Geist                                                                                            | Katagami                                                                                                                                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Install (Vite+, Electron) | `npm i @fontsource-variable/geist @fontsource-variable/geist-mono`, import both in the app entry | No npm package. Self-host the release's font files with `@font-face` (always for Electron and offline apps), or link `https://katagami.kevinliu.studio/fonts/katagami.css` for online sites |
-| Activate                  | `<html data-font="geist">`                                                                       | `<html data-font="katagami">`                                                                                                                                                               |
+|          | Geist                                                                                            | Katagami                                                                                                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Install  | `npm i @fontsource-variable/geist @fontsource-variable/geist-mono`, import both in the app entry | No npm package. Self-host the release's font files with `@font-face` (always for Electron and offline apps), or link `https://katagami.kevinliu.studio/fonts/katagami.css` for online sites |
+| Activate | `<html data-font="geist">`                                                                       | `<html data-font="katagami">`                                                                                                                                                               |
 
 - `design.css` swaps `--bedrock-font-sans`, `-mono` and `-serif` on `data-font`. Tailwind's `font-sans`, `font-mono` and `font-serif` follow. Never hard-code a `font-family`.
 
-## B4. Web UI (React, Electron)
-
-**Rat Stack exception:** Rat Stack's web app is Foldkit with Effect UI headless primitives, not React. There, use Effect UI instead of ui-sdk and skip the React wrapper rules below. Keep Bedrock's look: set Rat Stack's existing CSS tokens to Bedrock's design values rather than adding a second token layer. All of B1, B2, B3 and the dark-mode rule still apply.
+## UI: React, Tailwind v4, ui-sdk
 
 ### Stack
 
-- React 19+, TanStack (A4), Tailwind v4, Bedrock's `design.css` + `design.tailwind.css` (`npm i github:<owner>/bedrock`, then `@import "bedrock/design.css"`), and **ui-sdk** (`@ui-sdk/react`, `@ui-sdk/core`) for every interactive control.
+- React 19+, TanStack, Tailwind v4, Bedrock's `design.css` + `design.tailwind.css` (`npm i github:xchrisbailey/bedrock`, then `@import "bedrock/design.css"` and `@import "bedrock/design.tailwind.css"`), and **ui-sdk** (`@ui-sdk/react`, `@ui-sdk/core`) for every interactive control.
+- Spacing uses Tailwind `p-1`…`p-16` (4px grid; no arbitrary values like `p-[13px]`, `mt-[7px]`). Numbers that must line up use `font-mono` with the type class. Icons use `lucide-react`. Always honour `prefers-reduced-motion`.
 - Do not add other component or behaviour libraries: no Radix, shadcn/ui, Headless UI, React Aria, Base UI, MUI, Chakra, Mantine, Ark, or Floating UI.
 - Do not hand-roll keyboard navigation, focus management, typeahead, popups, drag and drop or virtualization. ui-sdk has behaviours for these (`createRovingFocus`, `createTypeahead`, `createPopup`, `createSelection`, `createReorder`, `createVirtualizer`…).
 
@@ -158,16 +137,42 @@ export function Select({
 - Check by hand: Tab in, use the arrow keys, select with Enter, close with Escape. Try the empty state and both colour schemes.
 - Write tests for the interactions you built with `@ui-sdk/core/testing` (keyboard, focus, ARIA).
 
-## Before you finish (web)
+## Motion and interaction: Emil Kowalski's skills
 
-- Sites designed with Hallmark (A8): it has linted and reviewed the page.
+- Use Emil Kowalski's skills (https://github.com/emilkowalski/skills). If they aren't installed, install the whole set at **project scope** so they're committed with the repo: `npx skills@latest add emilkowalski/skills`. If `npx` is missing, stop and ask.
+- Use them for motion and interaction craft:
+  - `emil-design-eng` is the base skill.
+  - `animate` for web motion.
+  - `gestures` for drag, swipe and sheets, and `choreograph` for multi-element motion.
+  - `mobile-native` for web apps used on phones.
+  - `ask-emil` when unsure which skill fits.
+- **Before finishing UI work:**
+  - Run `review-animations` on any motion you added or changed.
+  - Run `break-ui` on new screens: long text, empty lists, huge counts.
+- **At the end of a session with design corrections,** run `learn-taste`. It writes the project's `DESIGN.md`. If a correction should apply to every project, such as a token, colour or type change, say so in your summary so it can go into Bedrock.
+- **Precedence:**
+  - Emil's skills decide motion: easing, duration, choreography, gestures, performance. They override Bedrock's default timings.
+  - Bedrock's design tokens decide colours, type, spacing and radius.
+  - Component primitives are fixed to `ui-sdk`. Use `pick-ui-library` only for a need `ui-sdk` doesn't cover, such as toasts, and ask Chris before adding the library it recommends.
+  - When Emil's skills and Bedrock's design rules conflict, mention it in your summary.
 
-## Never (web)
+## Testing (Vite+)
 
-- Never use a non-TanStack library where a TanStack one covers the need (A4), unless Chris says so.
-- Never start a web project without choosing Rat Stack or Vite+ (A3), or migrate an existing project between them unasked.
-- Never use Tailwind default palette classes, arbitrary values, or `style={{ color: "#…" }}`.
-- Never add another UI library or copy in shadcn or Radix components.
-- Never import `@ui-sdk/react/*` in app code; always go through `components/ui/` wrappers.
+- Install `@anomaly/tear` as a dev dependency (plus `@anomaly/tear-browser` for real-Chromium UI component model tests in `*.tear.tsx`, and `@anomaly/tear-cloudflare` for Workers, Durable Objects, D1 or KV).
+- Write property tests with `@anomaly/tear/pbt/vitest` so they run under `vp test`, and wire model tests (`*.tear.ts` / `*.tear.tsx`) into a `test:tear` script (`tear test`, requires Bun on `PATH`).
+
+## Before you finish (Vite+)
+
+- `vp check`, `vp test`, and any `test:tear` model tests pass.
+- UI changes: `review-animations` and `break-ui` are done.
+- Sites designed with Hallmark: it has linted and reviewed the page.
+
+## Never (Vite+)
+
+- Never add ESLint, Prettier or Biome, or loosen the Cloudflare Oxlint preset to get code to pass.
+- Never use a non-TanStack library where a TanStack one covers the need, unless Chris says so.
+- Never use Tailwind default palette classes (`bg-gray-100`, `text-blue-600`), arbitrary values (`p-[13px]`), or `style={{ color: "#…" }}`.
+- Never add another UI library (or one suggested by `pick-ui-library` without asking Chris), or copy in shadcn or Radix components.
+- Never import `@ui-sdk/react/*` in app code; always go through `src/components/ui/` wrappers.
 - Never use Tailwind `dark:` for colours.
 - Never reimplement focus, keyboard or popup behaviour by hand.

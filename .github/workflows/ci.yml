@@ -51,3 +51,11 @@ jobs:
       # Compiles dist/android/BedrockTokens.kt against Compose. The runner's Android SDK is used.
       - name: Compile
         run: ./gradlew --no-daemon compileReleaseKotlin
+
+  rust:
+    name: Rust crate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: cargo test

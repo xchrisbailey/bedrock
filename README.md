@@ -2,7 +2,7 @@
 
 Chris's foundation for every project: rules and workflow for coding agents, config templates, and the design system (quiet paper neutrals, one confident indigo, and a few warm signals). Every project points at this one repo.
 
-- **[`rules/`](rules)**: the rules for coding agents. [`AGENTS.md`](rules/AGENTS.md) is the core every project gets: dependencies, the workflow, what to verify before finishing, and Bedrock's tokens, fonts and look. The platform files add only what applies: [`swift.md`](rules/swift.md) (SwiftUI Pro, native controls, Liquid Glass, watchOS), [`web.md`](rules/web.md) (Rat Stack or Vite+, TanStack, Hallmark, ui-sdk), [`expo.md`](rules/expo.md), and [`js.md`](rules/js.md) (Oxlint + Oxfmt, Emil Kowalski's skills).
+- **[`rules/`](rules)**: the rules for coding agents, split so every project gets an `AGENTS.md` covering only its stack. [`core.md`](rules/core.md) is the general core (dependencies, workflow, `tear` property and model testing, finish gate) and [`design.md`](rules/design.md) adds Bedrock's tokens, fonts and look for UI projects. Each stack file is self-contained: [`swift.md`](rules/swift.md) (SwiftUI Pro, native controls, Liquid Glass, watchOS), [`rune.md`](rules/rune.md) (Rune Rust GUI and iOS, Cargo/clippy, headless verification, `tear-pbt`/`tear-host`), [`vite-plus.md`](rules/vite-plus.md) (Vite+, Oxlint/Oxfmt, TanStack, Hallmark, ui-sdk, Emil Kowalski's skills), [`expo.md`](rules/expo.md) (Expo, `bedrock/tokens`, Emil Kowalski's skills), and [`js.md`](rules/js.md) (standalone Oxlint + Oxfmt for Node, CLIs, Workers, libraries and Expo).
 - **`design/`**: the design tokens and the build that generates code for each platform.
 - **`templates/`**: config files projects copy in, such as `oxlint.config.ts` and `.oxfmtrc.json`.
 
@@ -12,11 +12,11 @@ In any project, tell the agent:
 
 > Set this project up from github.com/xchrisbailey/bedrock: follow the "pointed here from another project" steps in its AGENTS.md.
 
-The agent builds the project's `AGENTS.md` from the core rules plus the platform files that apply (with `@AGENTS.md` in `CLAUDE.md`), then does the setup that applies. Project-specific rules go in the `## Project` section at the bottom of that file, which is kept when the rules are updated. [`AGENTS.md`](AGENTS.md) is also the guide for agents changing Bedrock itself.
+The agent picks or detects the project's stack, builds `AGENTS.md` from only the rule files for that stack (with `@AGENTS.md` in `CLAUDE.md`), and runs the setup steps that apply. Project-specific rules go in the `## Project` section at the bottom of that file, which is kept when the rules are updated. [`AGENTS.md`](AGENTS.md) is also the guide for agents changing Bedrock itself.
 
 ## Design tokens
 
-The tokens in [`design/tokens`](design/tokens) are the source of truth. `npm run build` turns them into CSS, a Tailwind v4 theme, typed JS for React and React Native, a Swift package, Jetpack Compose tokens and a W3C DTCG export. The generated files are committed, so projects consume Bedrock straight from git with no build step.
+The tokens in [`design/tokens`](design/tokens) are the source of truth. `npm run build` turns them into CSS, a Tailwind v4 theme, typed JS for React and React Native, a Swift package, a Rust crate (for Rune and other Rust UIs), Jetpack Compose tokens and a W3C DTCG export. The generated files are committed, so projects consume Bedrock straight from git with no build step.
 
 The design itself (principles, palette, type, components) is documented in the **Bedrock Design** design-system artifact.
 
@@ -35,7 +35,11 @@ swift/Sources/Bedrock/
   Generated/       Generated: Palette, Colors, Space, Radius, type styles
   *.swift          Hand-written SwiftUI helpers (.bedrockType, .bedrockFontSet)
 Package.swift      Swift package "Bedrock"
-rules/            Agent rules: AGENTS.md (core) plus swift.md, web.md, expo.md, js.md
+rust/src/
+  generated.rs     Generated: palette, Colors, LIGHT/DARK, space, radius, type_styles, fonts
+  lib.rs           Hand-written Rust types (Rgba, TypeStyle, FontSet)
+Cargo.toml         Rust crate "bedrock"
+rules/             Agent rules: core.md, design.md, and per-stack files (swift, rune, vite-plus, expo, js)
 templates/         Lint and format config to copy into projects
 ```
 
@@ -47,6 +51,7 @@ templates/         Lint and format config to copy into projects
 | `dist/web/design.tailwind.css`  | Tailwind v4                                        | `@theme` mapping utilities to the variables: `bg-bg`, `text-text-muted`, `rounded-md`, `text-body`. Tailwind's default palette is removed.                                                                                                                                                                                            |
 | `dist/web/tokens.js` + `.d.ts`  | React, React Native, Expo                          | `palette`, `themes.light/dark`, `color` (CSS-variable refs), `cssVars`, `space`, `radius`, `type`, `fonts`, all with literal types.                                                                                                                                                                                                   |
 | `swift/Sources/Bedrock/`        | SwiftUI (iOS 16+, macOS 13+, watchOS 9+, visionOS) | `Palette` (with `Palette.ramp(.teal)[600]`), `Colors` (dynamic light/dark; always dark on watchOS, with a true-black `bg`), `Color.bedrockAdaptive(light:dark:watchOS:)`, `Space`, `Radius`, `TypeStyle` (with `.numeric`), `FontSet` (with `.monoOnly`), `.bedrockType(_:)`, `Font.bedrock(_:fontSet:bold:)`, `.bedrockFontSet(_:)`. |
+| `rust/src/`                     | Rust / Rune (desktop, iOS, Android, web)           | Zero-dependency `bedrock` crate: `Rgba`, `palette::*`, `Colors` (`LIGHT`, `DARK`, `Colors::for_scheme(dark)`), `space::*`, `radius::*`, `type_styles::*`, `fonts::GEIST` / `KATAGAMI`.                                                                                                                                                |
 | `dist/android/BedrockTokens.kt` | Jetpack Compose                                    | `BedrockPalette`, `BedrockLightColors` / `BedrockDarkColors`, `BedrockSpace`, `BedrockRadius`, `BedrockType`.                                                                                                                                                                                                                         |
 | `dist/tokens.dtcg.json`         | Figma Tokens Studio, other tooling                 | Every token in W3C DTCG format with aliases kept; semantic colours split into `color.light.*` and `color.dark.*`.                                                                                                                                                                                                                     |
 
@@ -95,6 +100,21 @@ Text("Hello")
     .padding(Space.s4)
 ```
 
+### Rust / Rune
+
+Add the crate from `https://github.com/xchrisbailey/bedrock` in `Cargo.toml`:
+
+```toml
+bedrock = { git = "https://github.com/xchrisbailey/bedrock" }
+```
+
+```rust
+let colors = bedrock::Colors::for_scheme(is_dark);
+let bg = colors.bg.as_f32_rgba();
+let pad = bedrock::space::S4;
+let corner = bedrock::radius::MD;
+```
+
 ### Android (Compose)
 
 Copy `dist/android/BedrockTokens.kt` into a module (package `design.bedrock`) and pick `BedrockLightColors` or `BedrockDarkColors` with `isSystemInDarkTheme()`. `android/` is a Gradle library module that compiles this file against Compose; CI uses it to check the Kotlin builds.
@@ -138,6 +158,6 @@ Requires Node 22.18+ (the build runs TypeScript directly). Install with `npm ci`
 
 - `npm run check`: Oxlint (Cloudflare preset), Oxfmt, `tsc`, and the tests in `design/test`.
 - `npm run build:check`: rebuilds and fails if the committed outputs changed.
-- CI also builds the Swift package for macOS, iOS and watchOS, and compiles the Compose tokens with Gradle (`android/`).
+- CI also builds the Swift package for macOS, iOS and watchOS, tests the Rust crate (`cargo test`), and compiles the Compose tokens with Gradle (`android/`).
 
 `design/contrast.json` lists every pair that must pass, with its minimum (4.5:1 for text, 3:1 for fills and control borders, 1.5:1 for the `accent`, `warning` and `reward` fills, which carry `on-*` text rather than standing alone; the translucent `scrim` is composited over both white and black), checked in both schemes by the build and the tests. Its optional `knownGaps` are pairs the rules promise but the tokens don't meet yet; they're printed as warnings and test TODOs. There are none right now. Text on `accent`, `warning` and `reward` fills uses their `on-*` tokens, which stay dark in both schemes.

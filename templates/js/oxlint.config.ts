@@ -1,4 +1,4 @@
-// Oxlint for JS/TS projects outside Vite+ and Rat Stack (rules/AGENTS.md, A5).
+// Oxlint for JS/TS projects outside Vite+ (rules/js.md).
 import cloudflare from "@cloudflare/oxlint-config";
 import { defineConfig } from "oxlint";
 

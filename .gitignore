@@ -11,3 +11,10 @@ __pycache__/
 android/.gradle/
 android/build/
 android/local.properties
+
+# Rust
+target/
+Cargo.lock
+
+# tear
+.tear-failures/

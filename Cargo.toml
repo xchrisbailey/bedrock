@@ -1,0 +1,9 @@
+[package]
+name = "bedrock"
+version = "0.1.0"
+edition = "2024"
+description = "Bedrock design system tokens for Rust and Rune applications."
+publish = false
+
+[lib]
+path = "rust/src/lib.rs"

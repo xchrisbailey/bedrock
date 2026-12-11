@@ -1,4 +1,4 @@
-// Vite+ config with Bedrock's lint and format setup (rules/AGENTS.md, A3 and A5).
+// Vite+ config with Bedrock's lint and format setup (rules/vite-plus.md).
 // Lint and format settings live here; nested lint config files are ignored.
 import cloudflare from '@cloudflare/oxlint-config/vite-plus';
 import tailwindcss from '@tailwindcss/vite';

@@ -18,6 +18,7 @@ import { compose } from './formats/compose.ts';
 import { css } from './formats/css.ts';
 import { dtcg } from './formats/dtcg.ts';
 import { dts, js } from './formats/js.ts';
+import { rust } from './formats/rust.ts';
 import { swiftColors, swiftPalette, swiftTokens } from './formats/swift.ts';
 import { tailwind } from './formats/tailwind.ts';
 import { buildModel, describeFontSets, toJson } from './model.ts';
@@ -38,6 +39,7 @@ const outputs = {
   'dist/web/tokens.d.ts': (d) => dts(model(d)),
   'dist/android/BedrockTokens.kt': (d) => compose(model(d)),
   'dist/tokens.dtcg.json': dtcg,
+  'rust/src/generated.rs': (d) => rust(model(d)),
   'swift/Sources/Bedrock/Generated/Palette.swift': (d) => swiftPalette(model(d)),
   'swift/Sources/Bedrock/Generated/Colors.swift': (d) => swiftColors(model(d)),
   'swift/Sources/Bedrock/Generated/Tokens.swift': (d) => swiftTokens(model(d)),
